@@ -11,7 +11,7 @@
 Associate Software engineer @ **9D Technologies**. I write Python and FastAPI services, the CI/CD that ships them, and the telemetry that explains them when they break. Most of my open source work lands in large, long-lived codebases: container images, build systems, CI, and the accessibility bugs everyone had learned to live with. Lately, LLM agents that are only allowed to do what they can prove.
 
 <!--stats:start
-**28** merged upstream PRs across **7** orgs · **3** in review · code in **Jenkins Weekly 2.565** and **LTS 2.568.1** -->
+**29** merged upstream PRs across **7** orgs · **2** in review · code in **Jenkins Weekly 2.565** and **LTS 2.568.1** -->
 <!--stats:end-->
 
 [Website](https://salman-ch.netlify.app) · [Resume](https://salman-ch.netlify.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/msalman199/) · [X](https://x.com/sam_env) · [Medium](https://medium.com/@msamdev) · [Email](mailto:chsalmanramzan422@gmail.com)
@@ -122,7 +122,7 @@ Counts come from the GitHub API and refresh daily, so nothing here is typed by h
 <!--oss:start-->
 | | Project | Merged | What I did |
 | :-: | :-- | :-: | :-- |
-| <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> | [**Jenkins**](https://github.com/jenkinsci/docker) | [6](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Ajenkinsci%2Fdocker%20repo%3Ajenkinsci%2Fjenkins%20repo%3Ajenkinsci%2Ftheme-manager-plugin%20repo%3Ajenkins-infra%2Fjenkins.io) | Opt-in env var substitution for the official Docker image, closing a 2017 request, then Windows parity in PowerShell with Pester tests. Both ship in **Weekly 2.565** and **LTS 2.568.1**. Keyboard-navigation and ARIA fixes in core. |
+| <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> | [**Jenkins**](https://github.com/jenkinsci/docker) | [7](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Ajenkinsci%2Fdocker%20repo%3Ajenkinsci%2Fjenkins%20repo%3Ajenkinsci%2Ftheme-manager-plugin%20repo%3Ajenkins-infra%2Fjenkins.io) | Opt-in env var substitution for the official Docker image, closing a 2017 request, then Windows parity in PowerShell with Pester tests. Both ship in **Weekly 2.565** and **LTS 2.568.1**. Keyboard-navigation and ARIA fixes in core. |
 | <img src="https://github.com/fossology.png?size=64" width="20" height="20" alt=""> | [**FOSSology**](https://github.com/fossology/fossology) | [19](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Afossology%2Ffossology%20repo%3Afossology%2Fgsoc) | GSoC 2025: a monolith split into **10+ services on Kubernetes**, and a Make → CMake move that cut build time **40%**. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports. |
 | <img src="https://github.com/OWASP.png?size=64" width="20" height="20" alt=""> | [**OWASP&nbsp;Nest**](https://github.com/OWASP/Nest) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3AOWASP%2FNest) | Collaborator since Jan 2026. Focus-visible accessibility reports, the GSoC 2026 mentor list, and a security issue disclosed privately. |
 | <img src="https://github.com/kaulastudies.png?size=64" width="20" height="20" alt=""> | [**FailureTwin**](https://github.com/kaulastudies/failuretwin-ai) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Akaulastudies%2Ffailuretwin-ai) | Put a live LLM analysis path in front of the deterministic engine and kept the engine as the fallback, with no secrets in the client bundle. |
@@ -145,9 +145,9 @@ Counts come from the GitHub API and refresh daily, so nothing here is typed by h
 | ✅ | Keyboard navigation scrolling in dropdowns, where off-screen items lost visual feedback. Reported in [#26357](https://github.com/jenkinsci/jenkins/issues/26357) | [jenkins#26358](https://github.com/jenkinsci/jenkins/pull/26358) |
 | ✅ | Theme picker keyboard navigation via event delegation on dynamic elements, requested by the maintainer | [theme-manager-plugin#350](https://github.com/jenkinsci/theme-manager-plugin/pull/350) |
 | ✅ | Broken GitHub profile link on `jenkins.io`, fixed after confirming with the affected contributors | [jenkins.io#8629](https://github.com/jenkins-infra/jenkins.io/pull/8629) |
+| ✅ | ARIA roles for screen readers on dropdown menus | [jenkins#26321](https://github.com/jenkinsci/jenkins/pull/26321) |
 | 🟡 | Double-clicking the search placeholder no longer blocks input. Reported in [#26389](https://github.com/jenkinsci/jenkins/issues/26389) | [jenkins#26418](https://github.com/jenkinsci/jenkins/pull/26418) |
-| 🟡 | ARIA roles for screen readers on dropdown menus | [jenkins#26321](https://github.com/jenkinsci/jenkins/pull/26321) |
-| 🟡 | Show logged-in user on error page for uncaught exceptions | [jenkins#26321](https://github.com/jenkinsci/jenkins/pull/27604) |
+| 🟡 | Show logged-in user on error page for uncaught exceptions | [jenkins#27604](https://github.com/jenkinsci/jenkins/pull/27604) |
 
 **Issues I opened:** [#26357](https://github.com/jenkinsci/jenkins/issues/26357) dropdown keyboard navigation, with a video repro (fixed in #26358) · [#26389](https://github.com/jenkinsci/jenkins/issues/26389) search placeholder (fix in #26418) · [#26390](https://github.com/jenkinsci/jenkins/issues/26390) breadcrumb dropdown on small viewports (I reviewed the fix, [#26391](https://github.com/jenkinsci/jenkins/pull/26391)) · [docker#2350](https://github.com/jenkinsci/docker/issues/2350) Windows parity (fixed in #2365)
 
