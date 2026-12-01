@@ -4,57 +4,57 @@
 <text x="20" y="27"><tspan fill="#e6edf3" font-weight="700">salman.career</tspan><tspan fill="#8b949e">   8 spans · 29 merged upstream PRs</tspan></text>
 <text x="860" y="27" fill="#8b949e" text-anchor="end">service · operation → time</text>
 <line x1="0" y1="42" x2="880" y2="42" stroke="#30363d"/>
-<line x1="250.462" y1="42" x2="250.462" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="250.462" y="61" text-anchor="middle" fill="#8b949e">2023</text><line x1="401.846" y1="42" x2="401.846" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="401.846" y="61" text-anchor="middle" fill="#8b949e">2024</text><line x1="553.231" y1="42" x2="553.231" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="553.231" y="61" text-anchor="middle" fill="#8b949e">2025</text><line x1="704.615" y1="42" x2="704.615" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="704.615" y="61" text-anchor="middle" fill="#8b949e">2026</text><line x1="856" y1="42" x2="856" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="856" y="61" text-anchor="middle" fill="#8b949e">2027</text>
-<line x1="843.385" y1="68" x2="843.385" y2="342" stroke="#4ade80" stroke-opacity=".6"/>
-<text x="843.385" y="61" text-anchor="middle" fill="#4ade80">now</text>
-<text x="20" y="91"><tspan fill="#e6edf3" font-weight="700">salman</tspan><tspan fill="#8b949e"> career</tspan></text><rect x="200" y="83" width="643.385" height="8" rx="4" fill="#484f58" opacity=".5"/>
+<line x1="249.509" y1="42" x2="249.509" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="249.509" y="61" text-anchor="middle" fill="#8b949e">2023</text><line x1="398.038" y1="42" x2="398.038" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="398.038" y="61" text-anchor="middle" fill="#8b949e">2024</text><line x1="546.566" y1="42" x2="546.566" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="546.566" y="61" text-anchor="middle" fill="#8b949e">2025</text><line x1="695.094" y1="42" x2="695.094" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="695.094" y="61" text-anchor="middle" fill="#8b949e">2026</text><line x1="843.623" y1="42" x2="843.623" y2="342" stroke="#30363d" stroke-dasharray="2 4"/><text x="843.623" y="61" text-anchor="middle" fill="#8b949e">2027</text>
+<line x1="843.623" y1="68" x2="843.623" y2="342" stroke="#4ade80" stroke-opacity=".6"/>
+<text x="843.623" y="61" text-anchor="middle" fill="#4ade80">now</text>
+<text x="20" y="91"><tspan fill="#e6edf3" font-weight="700">salman</tspan><tspan fill="#8b949e"> career</tspan></text><rect x="200" y="83" width="643.623" height="8" rx="4" fill="#484f58" opacity=".5"/>
 <g>
 <text x="20" y="121"><tspan fill="#484f58">├─ </tspan><tspan fill="#e6edf3" font-weight="600">uaf</tspan><tspan fill="#8b949e"> bs.cs</tspan></text>
-<rect x="200" y="111" width="580.308" height="12" rx="3" fill="#79c0ff" fill-opacity=".28" stroke="#79c0ff"><animate attributeName="width" values="0;0;580.308" keyTimes="0;0.333;1" dur="1.05s" fill="freeze"/></rect>
+<rect x="200" y="111" width="569.358" height="12" rx="3" fill="#79c0ff" fill-opacity=".28" stroke="#79c0ff"><animate attributeName="width" values="0;0;569.358" keyTimes="0;0.333;1" dur="1.05s" fill="freeze"/></rect>
 
-<text x="788.308" y="121" fill="#b1bac4" text-anchor="start" font-size="11">3y 10mo</text>
+<text x="777.358" y="121" fill="#b1bac4" text-anchor="start" font-size="11">3y 10mo</text>
 </g>
 <g>
 <text x="20" y="151"><tspan fill="#484f58">├─ </tspan><tspan fill="#e6edf3" font-weight="600">hywiz</tspan><tspan fill="#8b949e"> intern</tspan></text>
-<rect x="300.923" y="141" width="63.077" height="12" rx="3" fill="#2ec4b6" fill-opacity=".28" stroke="#2ec4b6"><animate attributeName="width" values="0;0;63.077" keyTimes="0;0.386;1" dur="1.14s" fill="freeze"/></rect>
+<rect x="299.019" y="141" width="61.887" height="12" rx="3" fill="#2ec4b6" fill-opacity=".28" stroke="#2ec4b6"><animate attributeName="width" values="0;0;61.887" keyTimes="0;0.386;1" dur="1.14s" fill="freeze"/></rect>
 
-<text x="372" y="151" fill="#b1bac4" text-anchor="start" font-size="11">5mo</text>
+<text x="368.906" y="151" fill="#b1bac4" text-anchor="start" font-size="11">5mo</text>
 </g>
 <g>
 <text x="20" y="181"><tspan fill="#484f58">├─ </tspan><tspan fill="#e6edf3" font-weight="600">fiverr</tspan><tspan fill="#8b949e"> freelance</tspan></text>
-<rect x="364" y="171" width="201.846" height="12" rx="3" fill="#2ec4b6" fill-opacity=".28" stroke="#2ec4b6"><animate attributeName="width" values="0;0;201.846" keyTimes="0;0.431;1" dur="1.23s" fill="freeze"/></rect>
+<rect x="360.906" y="171" width="198.038" height="12" rx="3" fill="#2ec4b6" fill-opacity=".28" stroke="#2ec4b6"><animate attributeName="width" values="0;0;198.038" keyTimes="0;0.431;1" dur="1.23s" fill="freeze"/></rect>
 
-<text x="573.846" y="181" fill="#b1bac4" text-anchor="start" font-size="11">1y 4mo</text>
+<text x="566.944" y="181" fill="#b1bac4" text-anchor="start" font-size="11">1y 4mo</text>
 </g>
 <g>
 <text x="20" y="211"><tspan fill="#484f58">├─ </tspan><tspan fill="#e6edf3" font-weight="600">fossology</tspan><tspan fill="#8b949e"> gsoc.k8s</tspan></text>
-<rect x="565.846" y="201" width="100.923" height="12" rx="3" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"><animate attributeName="width" values="0;0;100.923" keyTimes="0;0.47;1" dur="1.32s" fill="freeze"/></rect>
+<rect x="558.943" y="201" width="99.019" height="12" rx="3" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"><animate attributeName="width" values="0;0;99.019" keyTimes="0;0.47;1" dur="1.32s" fill="freeze"/></rect>
 
-<text x="674.769" y="211" fill="#b1bac4" text-anchor="start" font-size="11">8mo</text>
+<text x="665.962" y="211" fill="#b1bac4" text-anchor="start" font-size="11">8mo</text>
 </g>
 <g>
 <text x="20" y="241"><tspan fill="#484f58">├─ </tspan><tspan fill="#e6edf3" font-weight="600">linux-fdn</tspan><tspan fill="#8b949e"> lift.scholar</tspan></text>
-<rect x="628.923" y="231" width="25.231" height="12" rx="3" fill="#f5b544" fill-opacity=".28" stroke="#f5b544"><animate attributeName="width" values="0;0;25.231" keyTimes="0;0.504;1" dur="1.41s" fill="freeze"/></rect>
+<rect x="620.83" y="231" width="24.755" height="12" rx="3" fill="#f5b544" fill-opacity=".28" stroke="#f5b544"><animate attributeName="width" values="0;0;24.755" keyTimes="0;0.504;1" dur="1.41s" fill="freeze"/></rect>
 
-<text x="662.154" y="241" fill="#b1bac4" text-anchor="start" font-size="11">2mo</text>
+<text x="653.585" y="241" fill="#b1bac4" text-anchor="start" font-size="11">2mo</text>
 </g>
 <g>
 <text x="20" y="271"><tspan fill="#484f58">├─ </tspan><tspan fill="#e6edf3" font-weight="600">jenkins</tspan><tspan fill="#8b949e"> contrib</tspan></text>
-<rect x="704.615" y="261" width="138.769" height="12" rx="3" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"><animate attributeName="width" values="0;0;138.769" keyTimes="0;0.533;1" dur="1.5s" fill="freeze"/></rect>
-<circle cx="843.384" cy="267" r="4" fill="#a78bfa"><animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/></circle>
-<text x="696.615" y="271" fill="#b1bac4" text-anchor="end" font-size="11">11mo · live</text>
+<rect x="695.094" y="261" width="148.528" height="12" rx="3" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"><animate attributeName="width" values="0;0;148.528" keyTimes="0;0.533;1" dur="1.5s" fill="freeze"/></rect>
+<circle cx="843.622" cy="267" r="4" fill="#a78bfa"><animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/></circle>
+<text x="687.094" y="271" fill="#b1bac4" text-anchor="end" font-size="11">1y · live</text>
 </g>
 <g>
 <text x="20" y="301"><tspan fill="#484f58">├─ </tspan><tspan fill="#e6edf3" font-weight="600">owasp-nest</tspan><tspan fill="#8b949e"> collab</tspan></text>
-<rect x="704.615" y="291" width="138.769" height="12" rx="3" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"><animate attributeName="width" values="0;0;138.769" keyTimes="0;0.56;1" dur="1.59s" fill="freeze"/></rect>
-<circle cx="843.384" cy="297" r="4" fill="#a78bfa"><animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/></circle>
-<text x="696.615" y="301" fill="#b1bac4" text-anchor="end" font-size="11">11mo · live</text>
+<rect x="695.094" y="291" width="148.528" height="12" rx="3" fill="#a78bfa" fill-opacity=".28" stroke="#a78bfa"><animate attributeName="width" values="0;0;148.528" keyTimes="0;0.56;1" dur="1.59s" fill="freeze"/></rect>
+<circle cx="843.622" cy="297" r="4" fill="#a78bfa"><animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/></circle>
+<text x="687.094" y="301" fill="#b1bac4" text-anchor="end" font-size="11">1y · live</text>
 </g>
 <g>
 <text x="20" y="331"><tspan fill="#484f58">└─ </tspan><tspan fill="#e6edf3" font-weight="600">9d-technologies</tspan><tspan fill="#8b949e"> backend</tspan></text>
-<rect x="792.923" y="321" width="50.462" height="12" rx="3" fill="#2ec4b6" fill-opacity=".28" stroke="#2ec4b6"><animate attributeName="width" values="0;0;50.462" keyTimes="0;0.583;1" dur="1.68s" fill="freeze"/></rect>
-<circle cx="843.385" cy="327" r="4" fill="#2ec4b6"><animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/></circle>
-<text x="784.923" y="331" fill="#b1bac4" text-anchor="end" font-size="11">4mo · live</text>
+<rect x="781.736" y="321" width="61.887" height="12" rx="3" fill="#2ec4b6" fill-opacity=".28" stroke="#2ec4b6"><animate attributeName="width" values="0;0;61.887" keyTimes="0;0.583;1" dur="1.68s" fill="freeze"/></rect>
+<circle cx="843.623" cy="327" r="4" fill="#2ec4b6"><animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/></circle>
+<text x="773.736" y="331" fill="#b1bac4" text-anchor="end" font-size="11">5mo · live</text>
 </g>
 <rect x="20" y="358" width="10" height="10" rx="2" fill="#2ec4b6"/><text x="36" y="367" fill="#8b949e">work</text><rect x="140" y="358" width="10" height="10" rx="2" fill="#a78bfa"/><text x="156" y="367" fill="#8b949e">open source</text><rect x="260" y="358" width="10" height="10" rx="2" fill="#79c0ff"/><text x="276" y="367" fill="#8b949e">education</text><rect x="380" y="358" width="10" height="10" rx="2" fill="#f5b544"/><text x="396" y="367" fill="#8b949e">award</text>
 </g>
