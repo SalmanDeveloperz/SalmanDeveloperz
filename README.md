@@ -135,23 +135,30 @@ Counts come from the GitHub API and refresh daily, so nothing here is typed by h
 
 <!-- <details> -->
 <!-- <summary><b>Jenkins</b>: every PR, issue and reviews</summary> -->
-### <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> Jenkins </b>(every PR, issue and review):
-<br>
+### <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> Jenkins (every PR, issue and review)
+
+Focus: core UI accessibility (keyboard navigation, screen readers) and the official Docker image.
 
 | | Change | PR |
 | :-: | :-- | :-- |
 | 🚢 | Opt-in env var substitution for containerized Jenkins, open since 2017 | [docker#2250](https://github.com/jenkinsci/docker/pull/2250) |
 | 🚢 | Windows parity: `Invoke-EnvVarSubstitution` for `.xml`, `.conf`, `.properties`, `.groovy`, with 3 Pester tests | [docker#2365](https://github.com/jenkinsci/docker/pull/2365) |
 | 🚢 | ARIA roles for screen readers on dropdown menus, shipped in Weekly 2.591 | [jenkins#26321](https://github.com/jenkinsci/jenkins/pull/26321) |
-| ✅ | Keyboard navigation scrolling in dropdowns, where off-screen items lost visual feedback. Reported in [#26357](https://github.com/jenkinsci/jenkins/issues/26357) | [jenkins#26358](https://github.com/jenkinsci/jenkins/pull/26358) |
-| ✅ | Theme picker keyboard navigation via event delegation on dynamic elements, requested by the maintainer | [theme-manager-plugin#350](https://github.com/jenkinsci/theme-manager-plugin/pull/350) |
+| 🚢 | Keyboard navigation scrolling in dropdowns, where off-screen items lost visual feedback. Shipped in Weekly 2.554 and LTS 2.555.1 | [jenkins#26358](https://github.com/jenkinsci/jenkins/pull/26358) |
+| 🚢 | Theme picker keyboard navigation via event delegation on dynamic elements, requested by the maintainer. Released in 343.v1f13e3734719 | [theme-manager-plugin#350](https://github.com/jenkinsci/theme-manager-plugin/pull/350) |
 | ✅ | Broken GitHub profile link on `jenkins.io`, fixed after confirming with the affected contributors | [jenkins.io#8629](https://github.com/jenkins-infra/jenkins.io/pull/8629) |
-| 🟡 | Double-clicking the search placeholder no longer blocks input. Reported in [#26389](https://github.com/jenkinsci/jenkins/issues/26389) | [jenkins#26418](https://github.com/jenkinsci/jenkins/pull/26418) |
+| 🟡 | Double-clicking the search placeholder no longer blocks input | [jenkins#26418](https://github.com/jenkinsci/jenkins/pull/26418) |
 | 🟡 | Show logged-in user on error page for uncaught exceptions | [jenkins#27604](https://github.com/jenkinsci/jenkins/pull/27604) |
 
-**Issues I opened:** [#26357](https://github.com/jenkinsci/jenkins/issues/26357) dropdown keyboard navigation, with a video repro (fixed in #26358) · [#26389](https://github.com/jenkinsci/jenkins/issues/26389) search placeholder (fix in #26418) · [#26390](https://github.com/jenkinsci/jenkins/issues/26390) breadcrumb dropdown on small viewports (I reviewed the fix, [#26391](https://github.com/jenkinsci/jenkins/pull/26391)) · [docker#2350](https://github.com/jenkinsci/docker/issues/2350) Windows parity (fixed in #2365)
+**Issues I opened:** [#28017](https://github.com/jenkinsci/jenkins/issues/28017) command palette search field loses its accessible name, a 2.594 regression (fix in review, [#28023](https://github.com/jenkinsci/jenkins/pull/28023)) · [#26357](https://github.com/jenkinsci/jenkins/issues/26357) dropdown keyboard navigation, with a video repro (fixed in #26358) · [#26389](https://github.com/jenkinsci/jenkins/issues/26389) search placeholder (fix in #26418) · [#26390](https://github.com/jenkinsci/jenkins/issues/26390) breadcrumb dropdown on small viewports (fix in review, [#26391](https://github.com/jenkinsci/jenkins/pull/26391)) · [docker#2350](https://github.com/jenkinsci/docker/issues/2350) Windows parity (fixed in #2365)
 
-**Reviews and discussions:** [review on #26391](https://github.com/jenkinsci/jenkins/pull/26391#discussion_r2885522600) · [theme-manager-plugin #354](https://github.com/jenkinsci/theme-manager-plugin/issues/354#issuecomment-3999501777) · [plugin-site-api #107](https://github.com/jenkins-infra/plugin-site-api/issues/107) · [Matrix accessibility thread](https://matrix.to/#/!pMDTuapUyVPztBFZJr:g4v.dev/$xP9OG6CPMMqEnvLz4_GdvUKoPfxrAR6DLqfrvyO8kHo) · [GSoC 2026: OpenTelemetry scaling strategies](https://community.jenkins.io/t/gsoc-2026-opentelemetry-scaling-strategies/36647/3?u=salmandeveloperz)
+**Reviews:**
+- [docker#2512](https://github.com/jenkinsci/docker/pull/2512#issuecomment-7630285800): the `versionLT` fix, tested merged on master in Bash and Windows PowerShell 5.1, with the extra cases the maintainer asked for and a replay of 1,537 real plugin release pairs from the update center (14 fixed, 0 broken).
+- [jenkins#28023](https://github.com/jenkinsci/jenkins/pull/28023#pullrequestreview-6286583744): fix for #28017, reviewed down to the Jelly `ariaLabel` attribute and a regression test.
+- [docker#2528](https://github.com/jenkinsci/docker/pull/2528#issuecomment-7598105680): fix for a self-referencing variable hanging the env var substitution from my #2250, tested master vs branch, with one behavior change flagged.
+- [jenkins#26391](https://github.com/jenkinsci/jenkins/pull/26391#discussion_r2885522600): breadcrumb dropdown fix for my #26390.
+
+**Discussions:** [jenkins-lint feedback](https://community.jenkins.io/t/jenkins-lint-a-static-checker-for-jenkinsfiles-looking-for-feedback/37850/11), run against 26 real Jenkinsfiles · [theme-manager-plugin #354](https://github.com/jenkinsci/theme-manager-plugin/issues/354#issuecomment-3999501777) · [plugin-site-api #107](https://github.com/jenkins-infra/plugin-site-api/issues/107) · [Matrix accessibility thread](https://matrix.to/#/!pMDTuapUyVPztBFZJr:g4v.dev/$xP9OG6CPMMqEnvLz4_GdvUKoPfxrAR6DLqfrvyO8kHo) · [GSoC 2026: OpenTelemetry scaling strategies](https://community.jenkins.io/t/gsoc-2026-opentelemetry-scaling-strategies/36647/3?u=salmandeveloperz)
 
 <sub>🚢 shipped in a release · ✅ merged · 🟡 in review · [full history →](https://github.com/search?q=author%3ASalmanDeveloperz+org%3Ajenkinsci&type=pullrequests&s=created&o=asc)</sub>
 
