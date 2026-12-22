@@ -287,10 +287,10 @@ I spent a summer building a complete microservices infrastructure for FOSSology:
 
 ## How I build with LLMs
 
-**Deterministic first.** Known failures take a plain `if/else`. The model only sees what the rules can't explain.<br>
-**Guardrails live outside the model.** A small action allowlist, read-only tools and a hard timeout. Safety comes from a small action space, not from trusting the output.<br>
-**Every model call is a span.** The model, token counts and each tool call are traced next to the infra they investigated, so cost is a query.<br>
-**Fallbacks are part of the contract.** No key, a timeout or a bad answer resolves to "needs a human". In a live run, my agent found no evidence and declined to act.
+**Rules first.** Known failures take a plain `if/else`. The model only gets what's left.<br>
+**Guardrails outside the model.** A short action allowlist, read-only tools and a hard timeout.<br>
+**Every call is traced.** Model, tokens and tool calls, next to the infra they looked at.<br>
+**Safe fallback.** No key, a timeout or a bad answer means "needs a human".
 
 <sub>From [SigNoz AI SRE](https://github.com/SalmanDeveloperz/signoz-ai-sre) and [failuretwin-ai#12](https://github.com/kaulastudies/failuretwin-ai/pull/12).</sub>
 
