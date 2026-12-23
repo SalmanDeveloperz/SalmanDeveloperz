@@ -2,13 +2,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
-    <img alt="salman@env: whoami, live open source contributions, and now.json" src="./assets/terminal-light.svg" width="100%">
+    <img alt="salman@env: whoami, live open source contributions, Jenkins release credits, and now.json" src="./assets/terminal-light.svg" width="100%">
   </picture>
 </a>
 
 ### I build backends that explain themselves
 
-Software engineer @ **9D Technologies**. I write Python and FastAPI services, the CI/CD that ships them, and the telemetry that explains them when they break. Most of my open source work lands in large, long-lived codebases: container images, build systems, CI, and the accessibility bugs everyone had learned to live with. Lately, LLM agents that are only allowed to do what they can prove.
+Associate Software engineer @ **9D Technologies**. I write Python and FastAPI services, the CI/CD that ships them, and the telemetry that explains them when they break. Most of my open source work lands in large, long-lived codebases: container images, build systems, CI, and the accessibility bugs everyone had learned to live with. Lately, LLM agents that are only allowed to do what they can prove.
 
 <!--stats:start
 **29** merged upstream PRs across **7** orgs · **2** in review · code in **Jenkins Weekly 2.565**, **LTS 2.568.1** and **Weekly 2.591** -->
@@ -246,7 +246,7 @@ I spent a summer building a complete microservices infrastructure for FOSSology:
 ### 🌎<b>OWASP, sktime, aeon and the rest</b>
 <br>
 
-- **OWASP Nest**, collaborator since January 2026. The [GSoC 2026 mentor entry](https://github.com/OWASP/Nest/pull/3605). Reported clipped focus-visible outlines ([#3561](https://github.com/OWASP/Nest/issues/3561)) and selectable search hints ([#5602](https://github.com/OWASP/Nest/issues/5602)). Disclosed a security issue privately.
+- **OWASP Nest**, collaborator since January 2026. Reported clipped focus-visible outlines ([#3561](https://github.com/OWASP/Nest/issues/3561)) and selectable search hints ([#5602](https://github.com/OWASP/Nest/issues/5602)). Disclosed a security issue privately.
 - **sktime.** Sporadic bracket errors in `BoxCoxBiasAdjustedForecaster`, [#10316](https://github.com/sktime/sktime/pull/10316).
 - **aeon-toolkit.** `RDSTRegressor` and `RISTRegressor` tests after Ubuntu CI verification ([#2599](https://github.com/aeon-toolkit/aeon/pull/2599)), and a notebook on aeon distances with sklearn clusterers ([#2511](https://github.com/aeon-toolkit/aeon/pull/2511)). Both closed.
 - **Dragonfly.** `LMPOP` with unit tests in C++, [#3925](https://github.com/dragonflydb/dragonfly/pull/3925) (closed).
