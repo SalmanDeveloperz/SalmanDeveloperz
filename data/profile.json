@@ -4,22 +4,33 @@
   "user": "SalmanDeveloperz",
   "site": "https://salman-ch.netlify.app",
 
-  "whoami": "software engineer · backend, ai, devops · 9D Technologies · Lahore",
+  "whoami": "software engineer · open source contributor and mentor · GSoC 2025 @ FOSSology",
 
   "now": {
-    "shipping": "auth + reporting services in FastAPI @ 9D",
-    "building": "Ezvor: judge-verified readiness scores",
-    "exploring": "agent guardrails, traced model calls"
+    "shipping": "Software Engineer @ 9D Technologies",
+    "reviewing": "jenkinsci/jenkins, jenkinsci/docker",
+    "mentoring": "open source newcomers @ Dev Weekends",
+    "focus": "web accessibility, containers, pipeline security"
   },
+
+  "releaseRepos": ["jenkinsci/jenkins", "jenkinsci/docker", "jenkinsci/theme-manager-plugin"],
+  "releases": [
+    { "date": "2026-11-17", "tag": "jenkins-2.591", "text": "Add ARIA roles to Tippy dropdowns for screen reader support" },
+    { "date": "2026-07-09", "tag": "docker-2.568.1", "text": "Add environment variable substitution for reference configuration files" },
+    { "date": "2026-06-10", "tag": "docker-2.568", "text": "Add environment variable substitution support to jenkins-support.psm1" },
+    { "date": "2026-05-19", "tag": "docker-2.565", "text": "Add environment variable substitution for reference configuration files" },
+    { "date": "2026-03-10", "tag": "jenkins-2.554", "text": "Fix keyboard navigation scrolling in dropdowns" },
+    { "date": "2026-03-03", "tag": "theme-manager-343", "text": "Fix keyboard navigation for theme picker in dropdown" }
+  ],
 
   "upstreamOwners": ["jenkinsci", "jenkins-infra", "fossology", "owasp", "numfocus", "typo3bestpractices", "sktime", "aeon-toolkit", "dragonflydb", "meshery"],
 
   "terminal": [
-    { "name": "jenkinsci/docker", "repos": ["jenkinsci/docker"], "status": "shipped", "note": "LTS 2.568.1" },
-    { "name": "jenkinsci/jenkins", "repos": ["jenkinsci/jenkins", "jenkinsci/theme-manager-plugin", "jenkins-infra/jenkins.io"], "status": "merged", "note": "a11y · kbd-nav" },
-    { "name": "fossology", "repos": ["fossology/fossology", "fossology/gsoc"], "status": "merged", "note": "GSoC 2025" },
-    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "collab", "note": "GSoC 2026 mentors" },
-    { "name": "sktime", "repos": ["sktime/sktime"], "status": "review", "note": "forecasting" }
+    { "name": "jenkinsci/jenkins", "repos": ["jenkinsci/jenkins", "jenkinsci/theme-manager-plugin", "jenkins-infra/jenkins.io"], "status": "shipped", "note": "screen reader + keyboard fixes · 2.591, 2.554" },
+    { "name": "jenkinsci/docker", "repos": ["jenkinsci/docker"], "status": "shipped", "note": "env var substitution · LTS 2.568.1" },
+    { "name": "jenkinsci/jenkins-lint", "repos": ["jenkinsci/jenkins-lint"], "status": "reported", "note": "3 secret + injection gaps · fixed in 2.4.3, 2.4.4" },
+    { "name": "fossology", "repos": ["fossology/fossology", "fossology/gsoc"], "status": "merged", "note": "GSoC 2025 · monolith to 10+ services on k8s" },
+    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "collab", "note": "accessibility reports · private security disclosure" }
   ],
 
   "oss": [
@@ -36,7 +47,7 @@
     {
       "name": "OWASP Nest", "avatar": "OWASP", "href": "https://github.com/OWASP/Nest",
       "repos": ["OWASP/Nest"],
-      "what": "Collaborator since Jan 2026. Focus-visible accessibility reports, the GSoC 2026 mentor list, and a security issue disclosed privately."
+      "what": "Collaborator since Jan 2026. Reported clipped focus outlines and selectable search hints, and disclosed a security issue privately."
     },
     {
       "name": "FailureTwin", "avatar": "kaulastudies", "href": "https://github.com/kaulastudies/failuretwin-ai",
@@ -68,9 +79,9 @@
       { "service": "fiverr", "op": "freelance", "start": "2023-10", "end": "2025-01", "kind": "work" },
       { "service": "fossology", "op": "gsoc.k8s", "start": "2025-02", "end": "2025-09", "kind": "oss" },
       { "service": "linux-fdn", "op": "lift.scholar", "start": "2025-07", "end": "2025-08", "kind": "award" },
-      { "service": "jenkins", "op": "contrib", "start": "2026-01", "end": null, "kind": "oss" },
+      { "service": "jenkins", "op": "core.docker", "start": "2025-12", "end": null, "kind": "oss" },
       { "service": "owasp-nest", "op": "collab", "start": "2026-01", "end": null, "kind": "oss" },
-      { "service": "9d-technologies", "op": "backend", "start": "2026-08", "end": null, "kind": "work" }
+      { "service": "9d-technologies", "op": "engineer", "start": "2026-08", "end": null, "kind": "work" }
     ]
   }
 }
