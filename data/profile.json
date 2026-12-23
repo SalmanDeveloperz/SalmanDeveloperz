@@ -26,7 +26,7 @@
     {
       "name": "Jenkins", "avatar": "jenkinsci", "href": "https://github.com/jenkinsci/docker",
       "repos": ["jenkinsci/docker", "jenkinsci/jenkins", "jenkinsci/theme-manager-plugin", "jenkins-infra/jenkins.io"],
-      "what": "Opt-in env var substitution for the official Docker image, closing a 2017 request, then Windows parity in PowerShell with Pester tests. Both ship in **Weekly 2.565** and **LTS 2.568.1**. Keyboard-navigation and ARIA fixes in core."
+      "what": "Credited by name in **6 releases** across core, the official Docker image and theme-manager. Env var substitution for Linux and Windows images, closing a 2017 request and shipped in **LTS 2.568.1**. Keyboard navigation and screen reader fixes in core."
     },
     {
       "name": "FOSSology", "avatar": "fossology", "href": "https://github.com/fossology/fossology",
