@@ -63,12 +63,37 @@ async function site() {
   }
 }
 
+// Lines in upstream release notes that credit this user, newest first.
+// Uses data.releases alone if GitHub can't be reached.
+async function credits() {
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': `${data.user}-profile` };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const lists = await Promise.all(data.releaseRepos.map(async (repo) => {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo} releases`);
+    const name = repo.split('/')[1].replace(/-plugin$/, '');
+    return (await res.json()).filter((r) => !r.draft).flatMap((r) => String(r.body ?? '')
+      .split('\n')
+      .filter((l) => lc(l).includes(`@${lc(data.user)}`) && /#\d+|\/pull\/\d+/.test(l))
+      .map((l) => ({
+        date: r.published_at,
+        tag: `${name}-${r.tag_name.replace(`${name}-`, '').replace(/\.v[0-9a-f_]+$/, '')}`,
+        text: l.trim().replace(/`/g, '').replace(/^[\s*-]+/, '').replace(/\s*(\(\[?#\d+.*|@\S+.*|by @.*|in https?:.*)$/, '').replace(/\s*\([^)]*\)$/, '').trim(),
+      })));
+  }));
+  const live = lists.flat();
+  // The API returns the latest 100 releases, so older credits stay listed in data.releases.
+  const older = data.releases.filter((r) => !live.some((l) => l.tag === r.tag));
+  return [...live, ...older].sort((a, b) => b.date.localeCompare(a.date));
+}
+
 const prs = await github().catch((e) => {
   console.error(`github: ${e.message}. Leaving files untouched.`);
   process.exit(0);
 });
 const fromSite = await site();
-const now = { ...data.now, ...(fromSite.now ?? {}) };
+const now = data.now;
+const notes = await credits().catch((e) => { console.error(`releases: ${e.message}. Using data.releases.`); return data.releases; });
 
 const upstream = prs.filter((p) => data.upstreamOwners.includes(lc(p.repo.split('/')[0])));
 const merged = upstream.filter((p) => p.state === 'merged');
@@ -107,14 +132,17 @@ function terminal(th) {
   gap();
   cmd('kubectl get contributions -n open-source');
   out([['NAME', 'muted', 0], ['MERGED', 'muted', 190], ['STATUS', 'muted', 270], ['NOTE', 'muted', 360]]);
-  const stColor = { shipped: 'accent', merged: 'violet', collab: 'green', review: 'amber' };
+  const stColor = { shipped: 'accent', merged: 'violet', collab: 'green', review: 'amber', reported: 'blue' };
   for (const r of data.terminal) {
     const m = count(r.repos, 'merged');
     out([[r.name, 'text2', 0], [m ? String(m) : '-', 'text', 190], [r.status, stColor[r.status] ?? 'text2', 270], [r.note, 'muted', 360]]);
   }
   gap();
+  cmd(`grep -r "@${data.user}" release-notes/`);
+  for (const r of notes.slice(0, 7)) out([[r.tag, 'accent', 0], [r.text.length > 76 ? `${r.text.slice(0, 75)}…` : r.text, 'text2', 190]]);
+  gap();
   cmd('cat now.json');
-  const json = { shipping: now.shipping, building: now.building, exploring: now.exploring, in_review: inReview.slice(0, 3) };
+  const json = now;
   out([['{', 'text2']]);
   const keys = Object.keys(json);
   keys.forEach((k, i) => {
@@ -148,7 +176,7 @@ function terminal(th) {
     y += lh;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami, open source contributions, now.json">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami, open source contributions, release credits, now.json">
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${th.panel}" stroke="${th.border}"/>
 <path d="M.5 12.5a12 12 0 0 1 12-12h${W - 25}a12 12 0 0 1 12 12V${top}H.5z" fill="${th.bar}"/>
 <line x1="0" y1="${top}" x2="${W}" y2="${top}" stroke="${th.border}"/>
@@ -178,7 +206,7 @@ function trace(th) {
   const years = [];
   for (let yy = Math.ceil(w0 / 12); yy * 12 <= w1; yy++) years.push(yy);
 
-  const grid = years.map((yy) => `<line x1="${f(px(yy * 12))}" y1="${head}" x2="${f(px(yy * 12))}" y2="${y0 + (spans.length + 1) * rowH}" stroke="${th.border}" stroke-dasharray="2 4"/><text x="${f(px(yy * 12))}" y="${head + 19}" text-anchor="middle" fill="${th.muted}">${yy}</text>`).join('');
+  const grid = years.map((yy) => `<line x1="${f(px(yy * 12))}" y1="${head}" x2="${f(px(yy * 12))}" y2="${y0 + (spans.length + 1) * rowH}" stroke="${th.border}" stroke-dasharray="2 4"/>${Math.abs(px(yy * 12) - px(nowM + 1)) < 34 ? '' : `<text x="${f(px(yy * 12))}" y="${head + 19}" text-anchor="middle" fill="${th.muted}">${yy}</text>`}`).join('');
   const nowX = f(px(nowM + 1));
   const rootRow = `<text x="20" y="${y0 + 19}"><tspan fill="${th.text}" font-weight="700">salman</tspan><tspan fill="${th.muted}"> career</tspan></text><rect x="${L}" y="${y0 + 11}" width="${f(nowX - L)}" height="8" rx="4" fill="${th.faint}" opacity=".5"/>`;
 
