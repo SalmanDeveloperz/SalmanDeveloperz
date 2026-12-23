@@ -8,7 +8,7 @@
 
 ### I build backends that explain themselves
 
-Associate Software engineer @ **9D Technologies**. I write Python and FastAPI services, the CI/CD that ships them, and the telemetry that explains them when they break. Most of my open source work lands in large, long-lived codebases: container images, build systems, CI, and the accessibility bugs everyone had learned to live with. Lately, LLM agents that are only allowed to do what they can prove.
+Software engineer @ **9D Technologies**. I write Python and FastAPI services, the CI/CD that ships them, and the telemetry that explains them when they break. Most of my open source work lands in large, long-lived codebases: container images, build systems, CI, and the accessibility bugs everyone had learned to live with. Lately, LLM agents that are only allowed to do what they can prove.
 
 <!--stats:start
 **29** merged upstream PRs across **7** orgs · **2** in review · code in **Jenkins Weekly 2.565**, **LTS 2.568.1** and **Weekly 2.591** -->
@@ -65,7 +65,7 @@ Revived a branch frozen since 2021 and ran the scheduler, database and agents as
 
 Opt-in substitution for reference config in containerized Jenkins, closing a request open since 2017. I followed it with Windows parity in PowerShell: `Invoke-EnvVarSubstitution` for `.xml`, `.conf`, `.properties` and `.groovy` files, with three Pester tests.
 
-<sub>🚢 Shipped in Weekly 2.565 and LTS 2.568.1 · <a href="https://github.com/jenkinsci/docker/pull/2250">#2250 ↗</a> · <a href="https://github.com/jenkinsci/docker/pull/2365">#2365 ↗</a></sub>
+<sub>🚢 Linux in 2.565, Windows in 2.568, both in LTS 2.568.1 · <a href="https://github.com/jenkinsci/docker/pull/2250">#2250 ↗</a> · <a href="https://github.com/jenkinsci/docker/pull/2365">#2365 ↗</a></sub>
 
 </td>
 
@@ -73,7 +73,7 @@ Opt-in substitution for reference config in containerized Jenkins, closing a req
 
 **[PoS-OTel](https://github.com/SalmanDeveloperz/PoS-OTel)** &nbsp;<sub>`observability`</sub>
 
-Jenkins exports traces to an **OpenTelemetry** Collector that keeps every failed build, every build over 30 seconds and 20% of the rest. Traces go to Jaeger; span metrics feed Prometheus and Grafana. I built it after an afternoon of correlating container logs by hand during GSoC `26.
+Jenkins exports traces to an **OpenTelemetry** Collector that keeps every failed build, every build over 30 seconds and 20% of the rest. Traces go to Jaeger; span metrics feed Prometheus and Grafana. I built it after an afternoon of correlating container logs by hand while preparing my GSoC 2026 proposal for Jenkins.
 
 <sub>📉 −81% trace data across 9 pipeline runs · <a href="https://github.com/SalmanDeveloperz/PoS-OTel">Source ↗</a> · <a href="https://salman-ch.netlify.app/#pos-otel">Simulator ↗</a></sub>
 
@@ -135,34 +135,66 @@ Counts come from the GitHub API and refresh daily, so nothing here is typed by h
 
 <!-- <details> -->
 <!-- <summary><b>Jenkins</b>: every PR, issue and reviews</summary> -->
-### <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> Jenkins (every PR, issue and review)
+### <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> Jenkins (releases, PRs, reviews and issues)
 
-Focus: core UI accessibility (keyboard navigation, screen readers) and the official Docker image.
+I work on UI accessibility in core and on the official Docker image, and I report detection gaps in jenkins-lint, the Jenkinsfile linter.
+
+**Releases that credit me**
+
+| Project | Release | What shipped |
+| :-- | :-- | :-- |
+| Jenkins core | [2.591](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.591) | ARIA roles on dropdown menus, for screen readers |
+| Jenkins core | [2.554](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.554) | Dropdowns scroll with keyboard navigation, also in LTS 2.555.1 |
+| Docker image | [LTS 2.568.1](https://github.com/jenkinsci/docker/releases/tag/2.568.1) | Env var substitution for Linux and Windows images |
+| Docker image | [2.568](https://github.com/jenkinsci/docker/releases/tag/2.568) | Env var substitution for Windows images |
+| Docker image | [2.565](https://github.com/jenkinsci/docker/releases/tag/2.565) | Env var substitution for Linux images |
+| theme-manager | [343](https://github.com/jenkinsci/theme-manager-plugin/releases/tag/343.v1f13e3734719) | Keyboard navigation in the theme picker |
+
+Gaps I reported were also fixed in jenkins-lint [2.4.3](https://github.com/jenkinsci/jenkins-lint/releases/tag/v2.4.3) and [2.4.4](https://github.com/jenkinsci/jenkins-lint/releases/tag/v2.4.4).
+
+**Pull requests**
 
 | | Change | PR |
 | :-: | :-- | :-- |
-| 🚢 | Opt-in env var substitution for containerized Jenkins, open since 2017 | [docker#2250](https://github.com/jenkinsci/docker/pull/2250) |
-| 🚢 | Windows parity: `Invoke-EnvVarSubstitution` for `.xml`, `.conf`, `.properties`, `.groovy`, with 3 Pester tests | [docker#2365](https://github.com/jenkinsci/docker/pull/2365) |
-| 🚢 | ARIA roles for screen readers on dropdown menus, shipped in Weekly 2.591 | [jenkins#26321](https://github.com/jenkinsci/jenkins/pull/26321) |
-| 🚢 | Keyboard navigation scrolling in dropdowns, where off-screen items lost visual feedback. Shipped in Weekly 2.554 and LTS 2.555.1 | [jenkins#26358](https://github.com/jenkinsci/jenkins/pull/26358) |
-| 🚢 | Theme picker keyboard navigation via event delegation on dynamic elements, requested by the maintainer. Released in 343.v1f13e3734719 | [theme-manager-plugin#350](https://github.com/jenkinsci/theme-manager-plugin/pull/350) |
-| ✅ | Broken GitHub profile link on `jenkins.io`, fixed after confirming with the affected contributors | [jenkins.io#8629](https://github.com/jenkins-infra/jenkins.io/pull/8629) |
-| 🟡 | Double-clicking the search placeholder no longer blocks input | [jenkins#26418](https://github.com/jenkinsci/jenkins/pull/26418) |
-| 🟡 | Show logged-in user on error page for uncaught exceptions | [jenkins#27604](https://github.com/jenkinsci/jenkins/pull/27604) |
+| 🚢 | ARIA roles on dropdown menus, for screen readers | [jenkins#26321](https://github.com/jenkinsci/jenkins/pull/26321) |
+| 🚢 | Dropdowns scroll to the selected item during keyboard navigation | [jenkins#26358](https://github.com/jenkinsci/jenkins/pull/26358) |
+| 🚢 | Env var substitution for config files in the Docker image, closing a 2017 request | [docker#2250](https://github.com/jenkinsci/docker/pull/2250) |
+| 🚢 | The same for Windows images, in PowerShell with Pester tests | [docker#2365](https://github.com/jenkinsci/docker/pull/2365) |
+| 🚢 | Keyboard navigation in the theme picker, requested by the maintainer | [theme-manager#350](https://github.com/jenkinsci/theme-manager-plugin/pull/350) |
+| ✅ | Broken GitHub profile link on jenkins.io | [jenkins.io#8629](https://github.com/jenkins-infra/jenkins.io/pull/8629) |
+| 🟡 | Double-clicking the search placeholder no longer blocks typing | [jenkins#26418](https://github.com/jenkinsci/jenkins/pull/26418) |
+| 🟡 | Error page shows the logged-in user after an uncaught exception | [jenkins#27604](https://github.com/jenkinsci/jenkins/pull/27604) |
 
-**Issues I opened:** [jenkins-lint#162](https://github.com/jenkinsci/jenkins-lint/issues/162) workspace reads not treated as tainted input (fixed in [#163](https://github.com/jenkinsci/jenkins-lint/pull/163)) · [jenkins-lint#161](https://github.com/jenkinsci/jenkins-lint/issues/161) secret passed into a helper method not followed (fixed in [#164](https://github.com/jenkinsci/jenkins-lint/pull/164)) · [#28081](https://github.com/jenkinsci/jenkins/issues/28081) checkboxes rendered by `f:checkbox` have no accessible name · [#28080](https://github.com/jenkinsci/jenkins/issues/28080) build status and weather icons in the job list have no text for screen readers · [#28017](https://github.com/jenkinsci/jenkins/issues/28017) command palette search field loses its accessible name, a 2.594 regression (fix in review, [#28023](https://github.com/jenkinsci/jenkins/pull/28023)) · [#26357](https://github.com/jenkinsci/jenkins/issues/26357) dropdown keyboard navigation, with a video repro (fixed in #26358) · [#26389](https://github.com/jenkinsci/jenkins/issues/26389) search placeholder (fix in #26418) · [#26390](https://github.com/jenkinsci/jenkins/issues/26390) breadcrumb dropdown on small viewports (fix in review, [#26391](https://github.com/jenkinsci/jenkins/pull/26391)) · [docker#2350](https://github.com/jenkinsci/docker/issues/2350) Windows parity (fixed in #2365)
+**Reviews**
 
-**Reviews:**
-- [docker#2512](https://github.com/jenkinsci/docker/pull/2512#issuecomment-7630285800): the `versionLT` fix, tested merged on master in Bash and Windows PowerShell 5.1, with the extra cases the maintainer asked for and a replay of 1,537 real plugin release pairs from the update center (14 fixed, 0 broken).
-- [jenkins#28023](https://github.com/jenkinsci/jenkins/pull/28023#pullrequestreview-6286583744): fix for #28017, reviewed down to the Jelly `ariaLabel` attribute and a regression test.
-- [docker#2528](https://github.com/jenkinsci/docker/pull/2528#issuecomment-7598105680): fix for a self-referencing variable hanging the env var substitution from my #2250, tested master vs branch, with one behavior change flagged.
-- [jenkins#27818](https://github.com/jenkinsci/jenkins/pull/27818#pullrequestreview-6267341373): build history regression fix, checked every render path.
-- [jenkins#27783](https://github.com/jenkinsci/jenkins/issues/27783#issuecomment-7561776690): traced the RSS `newBuilds()` regression back to the 2020 refactor that dropped it.
-- [jenkins#26391](https://github.com/jenkinsci/jenkins/pull/26391#discussion_r2885522600): breadcrumb dropdown fix for my #26390.
+| Topic | Review | Result |
+| :-- | :-- | :-- |
+| Plugin version comparison | [docker#2512](https://github.com/jenkinsci/docker/pull/2512#issuecomment-7630285800) | 1,537 real plugin release pairs: 14 fixed, 0 broken |
+| Checkbox names for screen readers | [jenkins#28109](https://github.com/jenkinsci/jenkins/pull/28109#pullrequestreview-6425743154) | 0 of 19 checkboxes named before the fix, 19 of 19 after |
+| Recursive env vars | [docker#2528](https://github.com/jenkinsci/docker/pull/2528#issuecomment-7598105680) | Hang confirmed fixed, one behavior change flagged |
+| Command palette label | [jenkins#28023](https://github.com/jenkinsci/jenkins/pull/28023#pullrequestreview-6286583744) | Found a test that passed even without the fix, now corrected |
+| Build history regression | [jenkins#27818](https://github.com/jenkinsci/jenkins/pull/27818#pullrequestreview-6267341373) | Traced every render path |
+| Breadcrumb dropdown on small screens | [jenkins#26391](https://github.com/jenkinsci/jenkins/pull/26391#discussion_r2885522600) | Reviewed the fix for the issue I reported |
+| RSS feed of failed builds | [jenkins#27783](https://github.com/jenkinsci/jenkins/issues/27783#issuecomment-7561776690) | Regression traced to a 2020 refactor |
 
-**Discussions:** [jenkins-lint feedback](https://community.jenkins.io/t/jenkins-lint-a-static-checker-for-jenkinsfiles-looking-for-feedback/37850/11), run against 26 real Jenkinsfiles, which led to 2 bugs fixed within a day · [theme-manager-plugin #354](https://github.com/jenkinsci/theme-manager-plugin/issues/354#issuecomment-3999501777) · [plugin-site-api #107](https://github.com/jenkins-infra/plugin-site-api/issues/107) · [Matrix accessibility thread](https://matrix.to/#/!pMDTuapUyVPztBFZJr:g4v.dev/$xP9OG6CPMMqEnvLz4_GdvUKoPfxrAR6DLqfrvyO8kHo) · [GSoC 2026: OpenTelemetry scaling strategies](https://community.jenkins.io/t/gsoc-2026-opentelemetry-scaling-strategies/36647/3?u=salmandeveloperz)
+**Issues I reported**
 
-<sub>🚢 shipped in a release · ✅ merged · 🟡 in review · [full history →](https://github.com/search?q=author%3ASalmanDeveloperz+org%3Ajenkinsci&type=pullrequests&s=created&o=asc)</sub>
+| | Problem | Issue | Fix |
+| :-: | :-- | :-- | :-- |
+| 🚢 | Secrets stored in a map literal go undetected | [jenkins-lint#167](https://github.com/jenkinsci/jenkins-lint/issues/167) | [#168](https://github.com/jenkinsci/jenkins-lint/pull/168), in 2.4.4 |
+| 🚢 | Files read from the workspace are not treated as untrusted | [jenkins-lint#162](https://github.com/jenkinsci/jenkins-lint/issues/162) | [#163](https://github.com/jenkinsci/jenkins-lint/pull/163), in 2.4.3 |
+| 🚢 | Secrets passed into a helper method go undetected | [jenkins-lint#161](https://github.com/jenkinsci/jenkins-lint/issues/161) | [#164](https://github.com/jenkinsci/jenkins-lint/pull/164), in 2.4.3 |
+| 🚢 | Dropdowns do not scroll with keyboard navigation | [jenkins#26357](https://github.com/jenkinsci/jenkins/issues/26357) | [#26358](https://github.com/jenkinsci/jenkins/pull/26358), mine |
+| 🚢 | No env var substitution on Windows images | [docker#2350](https://github.com/jenkinsci/docker/issues/2350) | [#2365](https://github.com/jenkinsci/docker/pull/2365), mine |
+| 🟡 | Form checkboxes have no name for screen readers | [jenkins#28081](https://github.com/jenkinsci/jenkins/issues/28081) | [#28109](https://github.com/jenkinsci/jenkins/pull/28109) |
+| 🟡 | Command palette search field takes the name of the highlighted result | [jenkins#28017](https://github.com/jenkinsci/jenkins/issues/28017) | [#28023](https://github.com/jenkinsci/jenkins/pull/28023) |
+| 🟡 | Breadcrumb dropdown does not open on small screens | [jenkins#26390](https://github.com/jenkinsci/jenkins/issues/26390) | [#26391](https://github.com/jenkinsci/jenkins/pull/26391) |
+| 🟡 | Search placeholder gets selected on double-click | [jenkins#26389](https://github.com/jenkinsci/jenkins/issues/26389) | [#26418](https://github.com/jenkinsci/jenkins/pull/26418), mine |
+| ⚪ | Build status icons in the job list have no text for screen readers | [jenkins#28080](https://github.com/jenkinsci/jenkins/issues/28080) | open |
+
+**Discussions:** [jenkins-lint feedback](https://community.jenkins.io/t/37850/11) · [theme-manager#354](https://github.com/jenkinsci/theme-manager-plugin/issues/354#issuecomment-3999501777) · [plugin-site-api#107](https://github.com/jenkins-infra/plugin-site-api/issues/107) · [Matrix accessibility thread](https://matrix.to/#/!pMDTuapUyVPztBFZJr:g4v.dev/$xP9OG6CPMMqEnvLz4_GdvUKoPfxrAR6DLqfrvyO8kHo) · [OpenTelemetry scaling strategies](https://community.jenkins.io/t/36647/3) · [all forum posts](https://community.jenkins.io/u/SalmanDeveloperz/activity)
+
+<sub>🚢 released · ✅ merged · 🟡 fix in review · ⚪ open · Everything: [core releases](https://github.com/jenkinsci/jenkins/releases?q=SalmanDeveloperz&expanded=true) · [Docker releases](https://github.com/jenkinsci/docker/releases?q=SalmanDeveloperz&expanded=true) · [PRs and reviews](https://github.com/search?q=involves%3ASalmanDeveloperz+org%3Ajenkinsci+org%3Ajenkins-infra&type=pullrequests) · [issues](https://github.com/search?q=involves%3ASalmanDeveloperz+org%3Ajenkinsci+org%3Ajenkins-infra&type=issues)</sub>
 
 <!-- <details> -->
 <!-- <summary><b>FOSSology</b>: GSoC 2025, week by week</summary> -->
@@ -258,7 +290,7 @@ $ git log --oneline --graph -8
 - ☸️ **Linux Foundation LiFT Scholar 2025**, a full scholarship for Kubernetes for Developers (LFD259) and its exam.
 - 🥇 **Byte & Battle Hackathon 2025**, 1st place university-wide and 3rd at district level, in speed programming.
 - 🎓 **PEEF Scholarship**, an 80% fee scholarship from the Government of Punjab for academic merit.
-- 🤝 **Dev Weekends**, mentor for developers getting into open source and GSoC.
+- 🤝 **Dev Weekends**, Core Member and Open Source Lead. I mentor developers getting into open source and GSoC.
 
 ## Writing
 
