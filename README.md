@@ -34,97 +34,101 @@ I debug systems by reading traces, so this is my history the way Jaeger would dr
 
 ## Shipped
 
-Every one of these is running or merged somewhere you can check.
-
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**[Resume builder with real typesetter](https://qelvo.vercel.app/)** &nbsp;<sub>`upstream`</sub>
+<img src="https://github.com/jenkinsci.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[Jenkins Docker image](https://github.com/jenkinsci/docker/pull/2250)** &nbsp;<sub>`upstream`</sub>
 
-You can bring the resume you already have. **Qelvo** reads PDF, DOCX or plain text, recovers the layout (columns, dates, links, bullets), and drops it into the layout you pick. Then you edit it like code, Overleaf-style, or like a form. Both views stay in sync. Saves itself as you type. Close the tab, come back tomorrow, it'll there. You can share it with one link. No upload, no account, nothing stored on a server
+Env var substitution for config files, on Linux and Windows. Closed a request open since 2017.
 
-<sub>🚢 Made one for the real  · <a href="https://github.com/SalmanDeveloperz/qelvo">/SalmanDeveloperz/qelvo ↗</a> · <a href="https://qelvo.vercel.app/">Live ↗</a></sub>
+<sub>🚢 LTS 2.568.1 · <a href="https://github.com/jenkinsci/docker/pull/2250">#2250 ↗</a> · <a href="https://github.com/jenkinsci/docker/pull/2365">#2365 ↗</a></sub>
 
 </td>
-
 <td width="50%" valign="top">
 
-**[FOSSology microservices](https://github.com/SalmanDeveloperz/GSoC-2025)** &nbsp;<sub>`GSoC 2025`</sub>
+<img src="https://github.com/fossology.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[FOSSology on K8s](https://github.com/SalmanDeveloperz/GSoC-2025)** &nbsp;<sub>`GSoC 2025`</sub>
 
-Revived a branch frozen since 2021 and ran the scheduler, database and agents as 10+ services on Kubernetes, with a Kustomize base across 26 manifests. Moving from Make to CMake cut build time by 40%. The hard part was a scheduler crash loop, traced through schema limits, container networking and init ordering.
+Scheduler, database and agents split into 10+ Kubernetes services, built with CMake instead of Make.
 
-<sub>☸️ 10+ services · −40% build time · <a href="https://summerofcode.withgoogle.com/archive/2025/projects/MjOyiOj7">Final report ↗</a></sub>
-
-</td>
-</tr>
-<tr>
-  <td width="50%" valign="top">
-
-**[Env var substitution in the Jenkins image](https://github.com/jenkinsci/docker/pull/2250)** &nbsp;<sub>`upstream`</sub>
-
-Opt-in substitution for reference config in containerized Jenkins, closing a request open since 2017. I followed it with Windows parity in PowerShell: `Invoke-EnvVarSubstitution` for `.xml`, `.conf`, `.properties` and `.groovy` files, with three Pester tests.
-
-<sub>🚢 Linux in 2.565, Windows in 2.568, both in LTS 2.568.1 · <a href="https://github.com/jenkinsci/docker/pull/2250">#2250 ↗</a> · <a href="https://github.com/jenkinsci/docker/pull/2365">#2365 ↗</a></sub>
-
-</td>
-
-<td width="50%" valign="top">
-
-**[PoS-OTel](https://github.com/SalmanDeveloperz/PoS-OTel)** &nbsp;<sub>`observability`</sub>
-
-Jenkins exports traces to an **OpenTelemetry** Collector that keeps every failed build, every build over 30 seconds and 20% of the rest. Traces go to Jaeger; span metrics feed Prometheus and Grafana. I built it after an afternoon of correlating container logs by hand while preparing my GSoC 2026 proposal for Jenkins.
-
-<sub>📉 −81% trace data across 9 pipeline runs · <a href="https://github.com/SalmanDeveloperz/PoS-OTel">Source ↗</a> · <a href="https://salman-ch.netlify.app/#pos-otel">Simulator ↗</a></sub>
+<sub>☸️ −40% build time · <a href="https://summerofcode.withgoogle.com/archive/2025/projects/MjOyiOj7">Final report ↗</a></sub>
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-**[Ezvor](https://ezvor.lovable.app)** &nbsp;<sub>`full stack`</sub>
+<img src="https://github.com/open-telemetry.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[PoS-OTel](https://github.com/SalmanDeveloperz/PoS-OTel)** &nbsp;<sub>`observability`</sub>
 
-A career platform that scores readiness only from work a judge has verified. It combines a 3,977-problem graded DSA arena with live GSoC, LFX and Outreachy status. The score is a pure function of the evidence, with no model and no network calls, so it can't be gamed.
+Tail sampling for Jenkins traces. Keeps every failed or slow build and 20% of the rest.
+
+<sub>📉 −81% trace data over 9 runs · <a href="https://github.com/SalmanDeveloperz/PoS-OTel">Source ↗</a> · <a href="https://salman-ch.netlify.app/#pos-otel">Simulator ↗</a></sub>
+
+</td>
+<td width="50%" valign="top">
+
+<img src="https://github.com/SigNoz.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[SigNoz AI SRE](https://github.com/SalmanDeveloperz/signoz-ai-sre)** &nbsp;<sub>`LLM agent`</sub>
+
+Self-healing loop for SigNoz alerts. Rules fix known failures, a guarded LLM looks at the rest.
+
+<sub>🤖 Gemini · Claude · GPT · <a href="https://github.com/SalmanDeveloperz/signoz-ai-sre">Source ↗</a> · <a href="https://salman-ch.netlify.app/#ai">Watch it run ↗</a></sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<img src="./assets/logos/qelvo.svg" width="24" height="24" align="absmiddle" alt=""> **[Qelvo](https://qelvo.vercel.app/)** &nbsp;<sub>`resume builder`</sub>
+
+Bring your PDF or DOCX resume, then edit it as code or as a form. No account, nothing stored on a server.
+
+<sub>🟢 Live · <a href="https://qelvo.vercel.app/">App ↗</a> · <a href="https://github.com/SalmanDeveloperz/qelvo">Source ↗</a></sub>
+
+</td>
+<td width="50%" valign="top">
+
+<img src="./assets/logos/pdf-scanner.webp" width="24" height="24" align="absmiddle" alt=""> **[PDF Scanner Web](https://docs-scan.netlify.app/)** &nbsp;<sub>`9D Technologies`</sub>
+
+31 document tools that run in the browser, for an Android app with 50M+ installs. Files never leave the device.
+
+<sub>🟢 Live · <a href="https://docs-scan.netlify.app/">App ↗</a> · <a href="https://github.com/SalmanDeveloperz/PDF-Scanner">Source ↗</a></sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<img src="./assets/logos/ezvor.svg" width="24" height="24" align="absmiddle" alt=""> **[Ezvor](https://ezvor.lovable.app)** &nbsp;<sub>`full stack`</sub>
+
+Career platform that scores readiness only from work a judge has verified, with a 3,977-problem DSA arena.
 
 <sub>🟢 Live · <a href="https://ezvor.lovable.app">App ↗</a> · <a href="https://github.com/ezvor/ezvor">Source ↗</a></sub>
 
 </td>
 <td width="50%" valign="top">
 
-**[PDF Scanner Web](https://docs-scan.netlify.app/)** &nbsp;<sub>`9D Technologies`</sub>
+<img src="./assets/logos/portfolio.svg" width="24" height="24" align="absmiddle" alt=""> **[Portfolio](https://salman-ch.netlify.app)** &nbsp;<sub>`Astro`</sub>
 
-The web side of PDF Scanner, an Android app with 50M+ installs. It has 31 document tools, including merge, compress, OCR, sign and redact, and every one runs in the browser. Files never leave the device, so there's no conversion server to run.
+My site, with a working terminal and an in-browser BM25 "ask my résumé" search.
 
-<sub>🟢 Live · 31 tools · 0 uploads · <a href="https://docs-scan.netlify.app/">App ↗</a> · <a href="https://github.com/SalmanDeveloperz/PDF-Scanner">Source ↗</a></sub>
-
-</td>
-</tr>
-
-<tr>
-  <td width="50%" valign="top">
-
-**[SigNoz AI SRE](https://github.com/SalmanDeveloperz/signoz-ai-sre)** &nbsp;<sub>`LLM agent`</sub>
-
-A self-healing loop driven by SigNoz alerts. Rules fix known failures. Unknown ones go to an LLM with two read-only tools, a three-key action allowlist and a 10-second timeout, and its proposals pass the same safety check a human's would. Every model call is a traced span.
-
-<sub>🤖 Gemini · Claude · GPT behind one interface · <a href="https://salman-ch.netlify.app/#ai">Watch it run ↗</a></sub>
+<sub>🟢 Live · <a href="https://salman-ch.netlify.app">Site ↗</a> · <a href="https://github.com/SalmanDeveloperz/web">Source ↗</a></sub>
 
 </td>
 </tr>
 </table>
 
-**Also:** [this portfolio](https://github.com/SalmanDeveloperz/web), an Astro site with a working terminal and in-browser BM25 "ask my résumé" · [Stremo](https://github.com/ezvor/stremo), public-domain cinema from the Internet Archive · [RevealX](https://github.com/SalmanDeveloperz/revealX), a password-reveal extension that survives React re-renders · [AutoAccept](https://github.com/SalmanDeveloperz/AutoAccept-Facebook-Friends), a one-click friend-request extension. [Every repo →](https://github.com/SalmanDeveloperz?tab=repositories)
+**Also:** [Stremo](https://github.com/ezvor/stremo), public-domain cinema from the Internet Archive. [Every repo →](https://github.com/SalmanDeveloperz?tab=repositories)
 
 ## Upstream
 
 Counts come from the GitHub API and refresh daily, so nothing here is typed by hand.
 
 <!--oss:start-->
-| | Project | Merged | What I did |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Project | Merged | What I did |
 | :-: | :-- | :-: | :-- |
 | <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> | [**Jenkins**](https://github.com/jenkinsci/docker) | [6](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Ajenkinsci%2Fdocker%20repo%3Ajenkinsci%2Fjenkins%20repo%3Ajenkinsci%2Ftheme-manager-plugin%20repo%3Ajenkins-infra%2Fjenkins.io) | Credited by name in **6 releases** across core, the official Docker image and theme-manager. Env var substitution for Linux and Windows images, closing a 2017 request and shipped in **LTS 2.568.1**. Keyboard navigation and screen reader fixes in core. |
 | <img src="https://github.com/fossology.png?size=64" width="20" height="20" alt=""> | [**FOSSology**](https://github.com/fossology/fossology) | [19](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Afossology%2Ffossology%20repo%3Afossology%2Fgsoc) | GSoC 2025: a monolith split into **10+ services on Kubernetes**, and a Make → CMake move that cut build time **40%**. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports. |
-| <img src="https://github.com/OWASP.png?size=64" width="20" height="20" alt=""> | [**OWASP&nbsp;Nest**](https://github.com/OWASP/Nest) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3AOWASP%2FNest) | Collaborator since Jan 2026. Reported clipped focus outlines and selectable search hints, and disclosed a security issue privately. |
+| <img src="https://github.com/OWASP.png?size=64" width="20" height="20" alt=""> | [**OWASP&nbsp;Nest**](https://github.com/OWASP/Nest) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3AOWASP%2FNest) | Contributor since Jan 2026. Reviews across the frontend, backend and infrastructure, accessibility reports, and a security issue disclosed privately. |
 | <img src="https://github.com/kaulastudies.png?size=64" width="20" height="20" alt=""> | [**FailureTwin**](https://github.com/kaulastudies/failuretwin-ai) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Akaulastudies%2Ffailuretwin-ai) | Put a live LLM analysis path in front of the deterministic engine and kept the engine as the fallback, with no secrets in the client bundle. |
 | <img src="https://github.com/sktime.png?size=64" width="20" height="20" alt=""> | [**sktime**](https://github.com/sktime/sktime) | [in&nbsp;review](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Aopen%20author%3ASalmanDeveloperz%20repo%3Asktime%2Fsktime) | Sporadic optimization bracket errors in `BoxCoxBiasAdjustedForecaster`. |
 | <img src="https://github.com/numfocus.png?size=64" width="20" height="20" alt=""> | [**NumFOCUS**](https://github.com/numfocus/DISCOVER-Cookbook) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Anumfocus%2FDISCOVER-Cookbook) | Edits to the DISCOVER Cookbook, the guide for inclusive conferences. |
@@ -137,7 +141,7 @@ Counts come from the GitHub API and refresh daily, so nothing here is typed by h
 <!-- <summary><b>Jenkins</b>: every PR, issue and reviews</summary> -->
 ### <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> Jenkins (releases, PRs, reviews and issues)
 
-I work on UI accessibility in core and on the official Docker image, and I report detection gaps in jenkins-lint, the Jenkinsfile linter.
+I work on UI accessibility in core and on the official Docker image, review pull requests across Jenkins repos, and report detection gaps in jenkins-lint, the Jenkinsfile linter.
 
 **Releases that credit me**
 
@@ -171,9 +175,11 @@ Gaps I reported were also fixed in jenkins-lint [2.4.3](https://github.com/jenki
 | :-- | :-- | :-- |
 | Plugin version comparison | [docker#2512](https://github.com/jenkinsci/docker/pull/2512#issuecomment-7630285800) | 1,537 real plugin release pairs: 14 fixed, 0 broken |
 | Checkbox names for screen readers | [jenkins#28109](https://github.com/jenkinsci/jenkins/pull/28109#pullrequestreview-6425743154) | 0 of 19 checkboxes named before the fix, 19 of 19 after |
+| Duplicate JVM metrics | [opentelemetry-plugin#1328](https://github.com/jenkinsci/opentelemetry-plugin/pull/1328#pullrequestreview-6500207090) | Checked against the library source, flagged two newly exported metrics |
 | Recursive env vars | [docker#2528](https://github.com/jenkinsci/docker/pull/2528#issuecomment-7598105680) | Hang confirmed fixed, one behavior change flagged |
 | Command palette label | [jenkins#28023](https://github.com/jenkinsci/jenkins/pull/28023#pullrequestreview-6286583744) | Found a test that passed even without the fix, now corrected |
-| Build history regression | [jenkins#27818](https://github.com/jenkinsci/jenkins/pull/27818#pullrequestreview-6267341373) | Traced every render path |
+| Build history regression | [jenkins#27818](https://github.com/jenkinsci/jenkins/pull/27818#pullrequestreview-6267341373) | Traced every render path, then [followed up](https://github.com/jenkinsci/jenkins/pull/27818#issuecomment-8043511470) on what a later core change already covers |
+| Null check when moving files | [jenkins#28236](https://github.com/jenkinsci/jenkins/pull/28236#pullrequestreview-6500236824) | Caught unrelated edits that broke a Javadoc link |
 | Breadcrumb dropdown on small screens | [jenkins#26391](https://github.com/jenkinsci/jenkins/pull/26391#discussion_r2885522600) | Reviewed the fix for the issue I reported |
 | RSS feed of failed builds | [jenkins#27783](https://github.com/jenkinsci/jenkins/issues/27783#issuecomment-7561776690) | Regression traced to a 2020 refactor |
 
@@ -195,6 +201,31 @@ Gaps I reported were also fixed in jenkins-lint [2.4.3](https://github.com/jenki
 **Discussions:** [jenkins-lint feedback](https://community.jenkins.io/t/37850/11) · [theme-manager#354](https://github.com/jenkinsci/theme-manager-plugin/issues/354#issuecomment-3999501777) · [plugin-site-api#107](https://github.com/jenkins-infra/plugin-site-api/issues/107) · [Matrix accessibility thread](https://matrix.to/#/!pMDTuapUyVPztBFZJr:g4v.dev/$xP9OG6CPMMqEnvLz4_GdvUKoPfxrAR6DLqfrvyO8kHo) · [OpenTelemetry scaling strategies](https://community.jenkins.io/t/36647/3) · [all forum posts](https://community.jenkins.io/u/SalmanDeveloperz/activity)
 
 <sub>🚢 released · ✅ merged · 🟡 fix in review · ⚪ open · Everything: [core releases](https://github.com/jenkinsci/jenkins/releases?q=SalmanDeveloperz&expanded=true) · [Docker releases](https://github.com/jenkinsci/docker/releases?q=SalmanDeveloperz&expanded=true) · [PRs and reviews](https://github.com/search?q=involves%3ASalmanDeveloperz+org%3Ajenkinsci+org%3Ajenkins-infra&type=pullrequests) · [issues](https://github.com/search?q=involves%3ASalmanDeveloperz+org%3Ajenkinsci+org%3Ajenkins-infra&type=issues)</sub>
+
+### <img src="https://github.com/OWASP.png?size=64" width="20" height="20" alt=""> OWASP Nest (reviews and issues)
+
+Contributor since January 2026. I review pull requests across the frontend, backend and infrastructure, and report accessibility bugs. I also disclosed a security issue privately.
+
+**Reviews**
+
+| Topic | Review | Result |
+| :-- | :-- | :-- |
+| Charts moved to Recharts | [Nest#6312](https://github.com/OWASP/Nest/pull/6312#pullrequestreview-6499821173) | Two stray tab stops and a vague chart label, fixed by the author |
+| Scheduled ECS task | [Nest#6062](https://github.com/OWASP/Nest/pull/6062#pullrequestreview-6499795041) | Module input renamed on main, a break that merges without a conflict |
+| `.git` suffix in repository URLs | [Nest#6009](https://github.com/OWASP/Nest/pull/6009#pullrequestreview-6499862657) | Found a second function that still keeps the suffix |
+| Parentheses in Slack links | [Nest#6191](https://github.com/OWASP/Nest/pull/6191#pullrequestreview-6499848665) | Escaped parentheses still end up in a broken URL |
+| Snapshot cards on phones | [Nest#6269](https://github.com/OWASP/Nest/pull/6269#pullrequestreview-6499874532) | Approved, one column holds up to 639px |
+
+**Issues I reported**
+
+| | Problem | Issue | Fix |
+| :-: | :-- | :-- | :-- |
+| ✅ | Focus outlines clipped in the header and footer | [Nest#3561](https://github.com/OWASP/Nest/issues/3561) | [#3950](https://github.com/OWASP/Nest/pull/3950) |
+| ⚪ | Search hint text gets selected with the mouse and keyboard | [Nest#5602](https://github.com/OWASP/Nest/issues/5602) | open |
+
+**Discussions:** [monitoring and observability](https://github.com/OWASP/Nest/issues/3001#issuecomment-3776699243)
+
+<sub>✅ merged · ⚪ open · Everything: [PRs and reviews](https://github.com/search?q=involves%3ASalmanDeveloperz+repo%3AOWASP%2FNest&type=pullrequests) · [issues](https://github.com/search?q=involves%3ASalmanDeveloperz+repo%3AOWASP%2FNest&type=issues)</sub>
 
 <!-- <details> -->
 <!-- <summary><b>FOSSology</b>: GSoC 2025, week by week</summary> -->
@@ -242,14 +273,11 @@ I spent a summer building a complete microservices infrastructure for FOSSology:
 <!-- </details> -->
 
 <!-- <details> -->
-<!-- <summary><b>OWASP, sktime, aeon and the rest</b></summary> -->
-### 🌎<b>OWASP, sktime, aeon and the rest</b>
+<!-- <summary><b>sktime, NumFOCUS and the rest</b></summary> -->
+### 🌎<b>sktime, NumFOCUS and the rest</b>
 <br>
 
-- **OWASP Nest**, collaborator since January 2026. Reported clipped focus-visible outlines ([#3561](https://github.com/OWASP/Nest/issues/3561)) and selectable search hints ([#5602](https://github.com/OWASP/Nest/issues/5602)). Disclosed a security issue privately.
 - **sktime.** Sporadic bracket errors in `BoxCoxBiasAdjustedForecaster`, [#10316](https://github.com/sktime/sktime/pull/10316).
-- **aeon-toolkit.** `RDSTRegressor` and `RISTRegressor` tests after Ubuntu CI verification ([#2599](https://github.com/aeon-toolkit/aeon/pull/2599)), and a notebook on aeon distances with sklearn clusterers ([#2511](https://github.com/aeon-toolkit/aeon/pull/2511)). Both closed.
-- **Dragonfly.** `LMPOP` with unit tests in C++, [#3925](https://github.com/dragonflydb/dragonfly/pull/3925) (closed).
 - **NumFOCUS DISCOVER Cookbook** ([#73](https://github.com/numfocus/DISCOVER-Cookbook/pull/73)) and **TYPO3 tea** ([#1480](https://github.com/TYPO3BestPractices/tea/pull/1480)): documentation.
 - **Infomaniak kDrive.** Reported the sign-up flow sticking on first launch, [#1117](https://github.com/Infomaniak/desktop-kDrive/issues/1117).
 
@@ -265,24 +293,6 @@ I spent a summer building a complete microservices infrastructure for FOSSology:
 **Fallbacks are part of the contract.** No key, a timeout or a bad answer resolves to "needs a human". In a live run, my agent found no evidence and declined to act.
 
 <sub>From [SigNoz AI SRE](https://github.com/SalmanDeveloperz/signoz-ai-sre) and [failuretwin-ai#12](https://github.com/kaulastudies/failuretwin-ai/pull/12).</sub>
-
-## Changelog
-
-<!--log:start-->
-```text
-$ git log --oneline --graph -8
-* 9dcebad  2026-11-16  merge  ARIA roles on Jenkins core dropdown menus for screen readers, shipped in Weekly 2.591
-* 06ddd58  2026-09     feat   PDF Scanner Web: 31 document tools, all in the browser, for 9D Technologies
-* 094c45c  2026-08-09  merge  Live LLM analysis path with the deterministic engine kept as fallback
-* 61edd8f  2026-08     chore  Joined 9D Technologies as a Backend Software Engineer
-* 8f79334  2026-07-20  feat   SigNoz AI SRE: self-healing loop with a guarded LLM tier
-* f4e7e8b  2026-07-07  feat   Ezvor: career platform scored only on judge-verified work
-* d35f0f2  2026-06-10  merge  Env var substitution for Windows containers, shipped in LTS 2.568.1
-* 580fdd9  2026-05-18  merge  Closed a 2017 issue: env var substitution in the official Jenkins image
-```
-<!--log:end-->
-
-<sub>Synced daily from [the full changelog](https://salman-ch.netlify.app/#changelog).</sub>
 
 ## Recognition
 
@@ -305,14 +315,6 @@ $ git log --oneline --graph -8
 
 **AI:** tool-calling agents, Vercel AI SDK, Gemini · Claude · GPT, LangChain, RAG, embeddings, BM25, OpenTelemetry `gen_ai.*` tracing, NumPy, pandas, Hugging Face Transformers.<br>
 **Also:** OpenTelemetry, Jaeger, SigNoz, Kustomize, CMake, JWT, Socket.io, PowerShell, Swift.
-
-<details>
-<summary>This week in code</summary>
-
-<!--START_SECTION:waka-->
-<!--END_SECTION:waka-->
-
-</details>
 
 <br>
 

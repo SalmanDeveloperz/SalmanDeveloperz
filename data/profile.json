@@ -8,7 +8,7 @@
 
   "now": {
     "shipping": "Software Engineer @ 9D Technologies",
-    "reviewing": "jenkinsci/jenkins, jenkinsci/docker",
+    "reviewing": "jenkinsci/jenkins, OWASP/Nest",
     "mentoring": "open source newcomers @ Dev Weekends",
     "focus": "web accessibility, containers, pipeline security"
   },
@@ -30,7 +30,7 @@
     { "name": "jenkinsci/docker", "repos": ["jenkinsci/docker"], "status": "shipped", "note": "env var substitution · LTS 2.568.1" },
     { "name": "jenkinsci/jenkins-lint", "repos": ["jenkinsci/jenkins-lint"], "status": "reported", "note": "3 secret + injection gaps · fixed in 2.4.3, 2.4.4" },
     { "name": "fossology", "repos": ["fossology/fossology", "fossology/gsoc"], "status": "merged", "note": "GSoC 2025 · monolith to 10+ services on k8s" },
-    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "collab", "note": "accessibility reports · private security disclosure" }
+    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "review", "note": "PR reviews · accessibility reports" }
   ],
 
   "oss": [
@@ -47,7 +47,7 @@
     {
       "name": "OWASP Nest", "avatar": "OWASP", "href": "https://github.com/OWASP/Nest",
       "repos": ["OWASP/Nest"],
-      "what": "Collaborator since Jan 2026. Reported clipped focus outlines and selectable search hints, and disclosed a security issue privately."
+      "what": "Contributor since Jan 2026. Reviews across the frontend, backend and infrastructure, accessibility reports, and a security issue disclosed privately."
     },
     {
       "name": "FailureTwin", "avatar": "kaulastudies", "href": "https://github.com/kaulastudies/failuretwin-ai",
@@ -80,7 +80,7 @@
       { "service": "fossology", "op": "gsoc.k8s", "start": "2025-02", "end": "2025-09", "kind": "oss" },
       { "service": "linux-fdn", "op": "lift.scholar", "start": "2025-07", "end": "2025-08", "kind": "award" },
       { "service": "jenkins", "op": "core.docker", "start": "2025-12", "end": null, "kind": "oss" },
-      { "service": "owasp-nest", "op": "collab", "start": "2026-01", "end": null, "kind": "oss" },
+      { "service": "owasp-nest", "op": "reviews", "start": "2026-01", "end": null, "kind": "oss" },
       { "service": "9d-technologies", "op": "engineer", "start": "2026-08", "end": null, "kind": "work" }
     ]
   }

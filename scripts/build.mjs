@@ -251,7 +251,7 @@ ${legend}
 const searchUrl = (repos, extra) => `https://github.com/search?type=pullrequests&q=${encodeURIComponent(`is:pr ${extra} author:${data.user} ${repos.map((r) => `repo:${r}`).join(' ')}`)}`;
 
 function ossTable() {
-  const lines = ['| | Project | Merged | What I did |', '| :-: | :-- | :-: | :-- |'];
+  const lines = ['| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Project | Merged | What I did |', '| :-: | :-- | :-: | :-- |'];
   const covered = new Set();
   for (const o of data.oss) {
     o.repos.forEach((r) => covered.add(lc(r)));
