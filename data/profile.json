@@ -1,17 +1,13 @@
 {
-  "_readme": "Edit this file, then run `node scripts/build.mjs` (or let the daily Action do it). Counts, statuses, the terminal, the trace and the changelog regenerate from GitHub and salman-ch.netlify.app.",
+  "_readme": "Edit this file, then run `node scripts/build.mjs` (or let the daily Action do it). Counts, statuses, and the header regenerate from GitHub.",
 
   "user": "SalmanDeveloperz",
   "site": "https://salman-ch.netlify.app",
 
-  "whoami": "software engineer · open source contributor and mentor · GSoC 2025 @ FOSSology",
-
-  "now": {
-    "shipping": "Software Engineer @ 9D Technologies",
-    "reviewing": "jenkinsci/jenkins, OWASP/Nest",
-    "mentoring": "open source newcomers @ Dev Weekends",
-    "focus": "web accessibility, containers, pipeline security"
-  },
+  "name": "Muhammad Salman",
+  "tagline": "Software engineer. Backends, the pipelines that ship them, and the telemetry behind them.",
+  "now": "Software Engineer at 9D Technologies",
+  "also": "Mentoring open source newcomers at Dev Weekends",
 
   "releaseRepos": ["jenkinsci/jenkins", "jenkinsci/docker", "jenkinsci/theme-manager-plugin"],
   "releases": [
@@ -23,15 +19,19 @@
     { "date": "2026-03-03", "tag": "theme-manager-343", "text": "Fix keyboard navigation for theme picker in dropdown" }
   ],
 
-  "upstreamOwners": ["jenkinsci", "jenkins-infra", "fossology", "owasp", "numfocus", "typo3bestpractices", "sktime", "aeon-toolkit", "dragonflydb", "meshery"],
-
-  "terminal": [
-    { "name": "jenkinsci/jenkins", "repos": ["jenkinsci/jenkins", "jenkinsci/theme-manager-plugin", "jenkins-infra/jenkins.io"], "status": "shipped", "note": "screen reader + keyboard fixes · 2.591, 2.554" },
-    { "name": "jenkinsci/docker", "repos": ["jenkinsci/docker"], "status": "shipped", "note": "env var substitution · LTS 2.568.1" },
-    { "name": "jenkinsci/jenkins-lint", "repos": ["jenkinsci/jenkins-lint"], "status": "reported", "note": "3 secret + injection gaps · fixed in 2.4.3, 2.4.4" },
-    { "name": "fossology", "repos": ["fossology/fossology", "fossology/gsoc"], "status": "merged", "note": "GSoC 2025 · monolith to 10+ services on k8s" },
-    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "review", "note": "PR reviews · accessibility reports" }
-  ],
+  "upstream": {
+    "apache": "Apache Fineract",
+    "jenkinsci": "Jenkins",
+    "jenkins-infra": "Jenkins",
+    "fossology": "FOSSology",
+    "owasp": "OWASP",
+    "numfocus": "NumFOCUS",
+    "typo3bestpractices": "TYPO3",
+    "sktime": "sktime",
+    "aeon-toolkit": "aeon",
+    "dragonflydb": "Dragonfly",
+    "meshery": "Meshery"
+  },
 
   "oss": [
     {
@@ -43,6 +43,11 @@
       "name": "FOSSology", "avatar": "fossology", "href": "https://github.com/fossology/fossology",
       "repos": ["fossology/fossology", "fossology/gsoc"],
       "what": "GSoC 2025: a monolith split into **10+ services on Kubernetes**, and a Make → CMake move that cut build time **40%**. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports."
+    },
+    {
+      "name": "Apache Fineract", "avatar": "apache", "href": "https://github.com/apache/fineract-backoffice-ui",
+      "repos": ["apache/fineract-backoffice-ui"],
+      "what": "Back-office UI. Dropdowns had no accessible name because `aria-labelledby` never reached the button inside Ionic's shadow root. Select, date and number fields now share one fix, and axe goes from **3 critical violations to 0** on the payoff form."
     },
     {
       "name": "OWASP Nest", "avatar": "OWASP", "href": "https://github.com/OWASP/Nest",
@@ -69,19 +74,5 @@
       "repos": ["TYPO3BestPractices/tea"],
       "what": "Reworked the testing framework docs and removed deprecated Nimut references."
     }
-  ],
-
-  "trace": {
-    "window": ["2022-09", "2026-12"],
-    "spans": [
-      { "service": "uaf", "op": "bs.cs", "start": "2022-09", "end": "2026-06", "kind": "edu" },
-      { "service": "hywiz", "op": "intern", "start": "2023-05", "end": "2023-09", "kind": "work" },
-      { "service": "fiverr", "op": "freelance", "start": "2023-10", "end": "2025-01", "kind": "work" },
-      { "service": "fossology", "op": "gsoc.k8s", "start": "2025-02", "end": "2025-09", "kind": "oss" },
-      { "service": "linux-fdn", "op": "lift.scholar", "start": "2025-07", "end": "2025-08", "kind": "award" },
-      { "service": "jenkins", "op": "core.docker", "start": "2025-12", "end": null, "kind": "oss" },
-      { "service": "owasp-nest", "op": "reviews", "start": "2026-01", "end": null, "kind": "oss" },
-      { "service": "9d-technologies", "op": "engineer", "start": "2026-08", "end": null, "kind": "work" }
-    ]
-  }
+  ]
 }

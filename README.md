@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
-    <img alt="salman@env: whoami, live open source contributions, Jenkins release credits, and now.json" src="./assets/terminal-light.svg" width="100%">
+    <img alt="Muhammad Salman, software engineer. Live counts of merged upstream pull requests, reviews, releases and open source projects." src="./assets/terminal-light.svg" width="100%">
   </picture>
 </a>
 
@@ -19,18 +19,6 @@ Software Engineer @ **9D Technologies**. I write Python and FastAPI services, th
 <!-- <img src="https://komarev.com/ghpvc/?username=SalmanDeveloperz&label=Profile%20Views&color=2EC4B6&style=flat" /> -->
 
 <br>
-
-## Career, as a Trace
-
-I debug systems by reading traces, so this is my history the way Jaeger would draw it. Each role is a span 👀 ; the live ones keep growing.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/trace-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/trace-light.svg">
-  <img alt="Career rendered as a distributed trace: university, Hywiz, freelance, GSoC at FOSSology, LiFT scholarship, Jenkins, OWASP Nest, 9D Technologies" src="./assets/trace-light.svg" width="100%">
-</picture>
-
-<sub>Open any span on [the interactive version](https://salman-ch.netlify.app/#trace).</sub>
 
 ## Shipped
 
@@ -126,19 +114,30 @@ Counts come from the GitHub API and refresh daily, so nothing here is typed by h
 <!--oss:start-->
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Project | Merged | What I did |
 | :-: | :-- | :-: | :-- |
-| <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> | [**Jenkins**](https://github.com/jenkinsci/docker) | [6](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Ajenkinsci%2Fdocker%20repo%3Ajenkinsci%2Fjenkins%20repo%3Ajenkinsci%2Ftheme-manager-plugin%20repo%3Ajenkins-infra%2Fjenkins.io) | Credited by name in **6 releases** across core, the official Docker image and theme-manager. Env var substitution for Linux and Windows images, closing a 2017 request and shipped in **LTS 2.568.1**. Keyboard navigation and screen reader fixes in core. |
 | <img src="https://github.com/fossology.png?size=64" width="20" height="20" alt=""> | [**FOSSology**](https://github.com/fossology/fossology) | [19](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Afossology%2Ffossology%20repo%3Afossology%2Fgsoc) | GSoC 2025: a monolith split into **10+ services on Kubernetes**, and a Make → CMake move that cut build time **40%**. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports. |
+| <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> | [**Jenkins**](https://github.com/jenkinsci/docker) | [6](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Ajenkinsci%2Fdocker%20repo%3Ajenkinsci%2Fjenkins%20repo%3Ajenkinsci%2Ftheme-manager-plugin%20repo%3Ajenkins-infra%2Fjenkins.io) | Credited by name in **6 releases** across core, the official Docker image and theme-manager. Env var substitution for Linux and Windows images, closing a 2017 request and shipped in **LTS 2.568.1**. Keyboard navigation and screen reader fixes in core. |
+| <img src="https://github.com/apache.png?size=64" width="20" height="20" alt=""> | [**Apache&nbsp;Fineract**](https://github.com/apache/fineract-backoffice-ui) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Aapache%2Ffineract-backoffice-ui) | Back-office UI. Dropdowns had no accessible name because `aria-labelledby` never reached the button inside Ionic's shadow root. Select, date and number fields now share one fix, and axe goes from **3 critical violations to 0** on the payoff form. |
 | <img src="https://github.com/OWASP.png?size=64" width="20" height="20" alt=""> | [**OWASP&nbsp;Nest**](https://github.com/OWASP/Nest) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3AOWASP%2FNest) | Contributor since Jan 2026. Reviews across the frontend, backend and infrastructure, accessibility reports, and a security issue disclosed privately. |
 | <img src="https://github.com/kaulastudies.png?size=64" width="20" height="20" alt=""> | [**FailureTwin**](https://github.com/kaulastudies/failuretwin-ai) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Akaulastudies%2Ffailuretwin-ai) | Put a live LLM analysis path in front of the deterministic engine and kept the engine as the fallback, with no secrets in the client bundle. |
-| <img src="https://github.com/sktime.png?size=64" width="20" height="20" alt=""> | [**sktime**](https://github.com/sktime/sktime) | [in&nbsp;review](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Aopen%20author%3ASalmanDeveloperz%20repo%3Asktime%2Fsktime) | Sporadic optimization bracket errors in `BoxCoxBiasAdjustedForecaster`. |
 | <img src="https://github.com/numfocus.png?size=64" width="20" height="20" alt=""> | [**NumFOCUS**](https://github.com/numfocus/DISCOVER-Cookbook) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Anumfocus%2FDISCOVER-Cookbook) | Edits to the DISCOVER Cookbook, the guide for inclusive conferences. |
 | <img src="https://github.com/TYPO3BestPractices.png?size=64" width="20" height="20" alt=""> | [**TYPO3**](https://github.com/TYPO3BestPractices/tea) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3ATYPO3BestPractices%2Ftea) | Reworked the testing framework docs and removed deprecated Nimut references. |
+| <img src="https://github.com/sktime.png?size=64" width="20" height="20" alt=""> | [**sktime**](https://github.com/sktime/sktime) | [in&nbsp;review](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Aopen%20author%3ASalmanDeveloperz%20repo%3Asktime%2Fsktime) | Sporadic optimization bracket errors in `BoxCoxBiasAdjustedForecaster`. |
 
 <sub>Plus 1 more in [meshery/meshery](https://github.com/meshery/meshery).</sub>
 <!--oss:end-->
 
 <!-- <details> -->
 <!-- <summary><b>Jenkins</b>: every PR, issue and reviews</summary> -->
+### <img src="https://github.com/apache.png?size=64" width="20" height="20" alt=""> Apache Fineract (PRs, reviews and issues)
+
+I work on accessibility in the back-office UI, the Angular and Ionic front end for the Fineract core banking platform.
+
+| | Type | Change | Link | Result |
+| :-: | :-- | :-- | :-- | :-- |
+| ✅ | Pull request | Accessible names for select, date and number fields | [fineract-backoffice-ui#975](https://github.com/apache/fineract-backoffice-ui/pull/975) | axe on the payoff form: 3 critical violations before, 0 after |
+| ✅ | Issue | Dropdowns have no accessible name, `aria-labelledby` never reaches the button | [#973](https://github.com/apache/fineract-backoffice-ui/issues/973) | Fixed by [#975](https://github.com/apache/fineract-backoffice-ui/pull/975), mine |
+| ✅ | Review | Dashboard counts every pending loan, not only the first 50 | [#969](https://github.com/apache/fineract-backoffice-ui/pull/969#issuecomment-8096436702) | Found that one failed request left the card at 0, fixed before merge |
+
 ### <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> Jenkins (releases, PRs, reviews and issues)
 
 I work on UI accessibility in core and on the official Docker image, review pull requests across Jenkins repos, and report detection gaps in jenkins-lint, the Jenkinsfile linter.
@@ -154,7 +153,7 @@ I work on UI accessibility in core and on the official Docker image, review pull
 | Docker image | [2.565](https://github.com/jenkinsci/docker/releases/tag/2.565) | Env var substitution for Linux images |
 | theme-manager | [343](https://github.com/jenkinsci/theme-manager-plugin/releases/tag/343.v1f13e3734719) | Keyboard navigation in the theme picker |
 
-Gaps I reported were also fixed in jenkins-lint [2.4.3](https://github.com/jenkinsci/jenkins-lint/releases/tag/v2.4.3) and [2.4.4](https://github.com/jenkinsci/jenkins-lint/releases/tag/v2.4.4).
+Gaps I reported were also fixed in jenkins-lint [2.4.3](https://github.com/jenkinsci/jenkins-lint/releases/tag/v2.4.3), [2.4.4](https://github.com/jenkinsci/jenkins-lint/releases/tag/v2.4.4) and [2.6.2](https://github.com/jenkinsci/jenkins-lint/releases/tag/v2.6.2).
 
 **Pull requests**
 
@@ -179,14 +178,16 @@ Gaps I reported were also fixed in jenkins-lint [2.4.3](https://github.com/jenki
 | Recursive env vars | [docker#2528](https://github.com/jenkinsci/docker/pull/2528#issuecomment-7598105680) | Hang confirmed fixed, one behavior change flagged |
 | Command palette label | [jenkins#28023](https://github.com/jenkinsci/jenkins/pull/28023#pullrequestreview-6286583744) | Found a test that passed even without the fix, now corrected |
 | Build history regression | [jenkins#27818](https://github.com/jenkinsci/jenkins/pull/27818#pullrequestreview-6267341373) | Traced every render path, then [followed up](https://github.com/jenkinsci/jenkins/pull/27818#issuecomment-8043511470) on what a later core change already covers |
-| Null check when moving files | [jenkins#28236](https://github.com/jenkinsci/jenkins/pull/28236#pullrequestreview-6500236824) | Caught unrelated edits that broke a Javadoc link |
+| Null check when moving files | [jenkins#28236](https://github.com/jenkinsci/jenkins/pull/28236#pullrequestreview-6500236824) | Caught unrelated edits that broke a Javadoc link and a test that would pass on the wrong exception, both fixed |
 | Breadcrumb dropdown on small screens | [jenkins#26391](https://github.com/jenkinsci/jenkins/pull/26391#discussion_r2885522600) | Reviewed the fix for the issue I reported |
+| Reranker in the AI chatbot plugin | [user-guide-ai-chatbot#184](https://github.com/jenkinsci/user-guide-ai-chatbot-plugin/issues/184#issuecomment-8089459733) | Voyage results were read from the wrong key, so no documents came back |
 | RSS feed of failed builds | [jenkins#27783](https://github.com/jenkinsci/jenkins/issues/27783#issuecomment-7561776690) | Regression traced to a 2020 refactor |
 
 **Issues I reported**
 
 | | Problem | Issue | Fix |
 | :-: | :-- | :-- | :-- |
+| 🚢 | Secrets passed into a shared library step go undetected | [jenkins-lint#192](https://github.com/jenkinsci/jenkins-lint/issues/192) | [#194](https://github.com/jenkinsci/jenkins-lint/pull/194), in 2.6.2 |
 | 🚢 | Secrets stored in a map literal go undetected | [jenkins-lint#167](https://github.com/jenkinsci/jenkins-lint/issues/167) | [#168](https://github.com/jenkinsci/jenkins-lint/pull/168), in 2.4.4 |
 | 🚢 | Files read from the workspace are not treated as untrusted | [jenkins-lint#162](https://github.com/jenkinsci/jenkins-lint/issues/162) | [#163](https://github.com/jenkinsci/jenkins-lint/pull/163), in 2.4.3 |
 | 🚢 | Secrets passed into a helper method go undetected | [jenkins-lint#161](https://github.com/jenkinsci/jenkins-lint/issues/161) | [#164](https://github.com/jenkinsci/jenkins-lint/pull/164), in 2.4.3 |
@@ -211,8 +212,8 @@ Contributor since January 2026. I review pull requests across the frontend, back
 | Topic | Review | Result |
 | :-- | :-- | :-- |
 | Charts moved to Recharts | [Nest#6312](https://github.com/OWASP/Nest/pull/6312#pullrequestreview-6499821173) | Two stray tab stops and a vague chart label, fixed by the author |
-| Scheduled ECS task | [Nest#6062](https://github.com/OWASP/Nest/pull/6062#pullrequestreview-6499795041) | Module input renamed on main, a break that merges without a conflict |
-| `.git` suffix in repository URLs | [Nest#6009](https://github.com/OWASP/Nest/pull/6009#pullrequestreview-6499862657) | Found a second function that still keeps the suffix |
+| Scheduled ECS task | [Nest#6062](https://github.com/OWASP/Nest/pull/6062#pullrequestreview-6499795041) | Module input renamed on main, a break that merges without a conflict. A second reviewer asked for the same change |
+| `.git` suffix in repository URLs | [Nest#6009](https://github.com/OWASP/Nest/pull/6009#pullrequestreview-6499862657) | Found a second function that kept the suffix, fixed by the author. Continues in [#6414](https://github.com/OWASP/Nest/pull/6414) |
 | Parentheses in Slack links | [Nest#6191](https://github.com/OWASP/Nest/pull/6191#pullrequestreview-6499848665) | Escaped parentheses still end up in a broken URL |
 | Snapshot cards on phones | [Nest#6269](https://github.com/OWASP/Nest/pull/6269#pullrequestreview-6499874532) | Approved, one column holds up to 639px |
 
@@ -223,7 +224,7 @@ Contributor since January 2026. I review pull requests across the frontend, back
 | ✅ | Focus outlines clipped in the header and footer | [Nest#3561](https://github.com/OWASP/Nest/issues/3561) | [#3950](https://github.com/OWASP/Nest/pull/3950) |
 | ⚪ | Search hint text gets selected with the mouse and keyboard | [Nest#5602](https://github.com/OWASP/Nest/issues/5602) | open |
 
-**Discussions:** [monitoring and observability](https://github.com/OWASP/Nest/issues/3001#issuecomment-3776699243)
+**Discussions:** [monitoring and observability](https://github.com/OWASP/Nest/issues/3001#issuecomment-3776699243) · [Reusable Security Pipelines on Jenkins](https://github.com/OWASP/Reusable-Security-Pipelines/issues/8)
 
 <sub>✅ merged · ⚪ open · Everything: [PRs and reviews](https://github.com/search?q=involves%3ASalmanDeveloperz+repo%3AOWASP%2FNest&type=pullrequests) · [issues](https://github.com/search?q=involves%3ASalmanDeveloperz+repo%3AOWASP%2FNest&type=issues)</sub>
 

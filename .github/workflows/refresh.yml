@@ -1,7 +1,6 @@
 name: Refresh profile
 
-# Rebuilds the terminal, the trace, the open-source table and the changelog
-# from the GitHub API and salman-ch.netlify.app. Commits only when something changed.
+# Rebuilds the header and the open-source table from the GitHub API. Commits only when something changed.
 on:
   schedule:
     - cron: '30 3 * * *' # daily, 08:30 PKT

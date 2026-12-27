@@ -7,8 +7,7 @@
 //   data/profile.json     → everything a human decides
 //
 // Outputs
-//   assets/terminal-{dark,light}.svg   animated terminal header
-//   assets/trace-{dark,light}.svg      career rendered as a trace
+//   assets/terminal-{dark,light}.svg   animated header
 //   README.md                          regions between <!--x:start--> / <!--x:end-->
 //
 // Animations are SMIL with full-state base values, so renderers that don't
@@ -24,10 +23,10 @@ const data = JSON.parse(await readFile(at('data/profile.json'), 'utf8'));
 const lc = (s) => String(s).toLowerCase();
 
 // ── sources ──────────────────────────────────────────────────────────────────
-async function github() {
+async function search(query) {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': `${data.user}-profile` };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const q = encodeURIComponent(`author:${data.user} is:pr -user:${data.user}`);
+  const q = encodeURIComponent(query);
   const out = [];
   for (let page = 1; page <= 5; page++) {
     const res = await fetch(`https://api.github.com/search/issues?q=${q}&per_page=100&page=${page}`, { headers, signal: AbortSignal.timeout(15000) });
@@ -87,163 +86,95 @@ async function credits() {
   return [...live, ...older].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-const prs = await github().catch((e) => {
+const [prs, reviews] = await Promise.all([
+  search(`author:${data.user} is:pr -user:${data.user}`),
+  search(`reviewed-by:${data.user} is:pr -author:${data.user} -user:${data.user}`),
+]).catch((e) => {
   console.error(`github: ${e.message}. Leaving files untouched.`);
   process.exit(0);
 });
 const fromSite = await site();
-const now = data.now;
 const notes = await credits().catch((e) => { console.error(`releases: ${e.message}. Using data.releases.`); return data.releases; });
 
-const upstream = prs.filter((p) => data.upstreamOwners.includes(lc(p.repo.split('/')[0])));
+const owner = (p) => lc(p.repo.split('/')[0]);
+const isUpstream = (p) => owner(p) in data.upstream;
+const upstream = prs.filter(isUpstream);
 const merged = upstream.filter((p) => p.state === 'merged');
-const inReview = upstream.filter((p) => p.state === 'open').map((p) => `${p.repo.split('/')[1]}#${p.number}`);
 const inRepos = (p, repos) => repos.some((r) => lc(r) === lc(p.repo));
 const count = (repos, state) => prs.filter((p) => inRepos(p, repos) && p.state === state).length;
-const stats = { merged: merged.length, orgs: new Set(merged.map((p) => lc(p.repo.split('/')[0]))).size, review: inReview.length };
+const stats = {
+  merged: merged.length,
+  reviewed: reviews.filter(isUpstream).length,
+  releases: new Set(notes.map((n) => n.tag)).size,
+  orgs: [...new Set(merged.map((p) => data.upstream[owner(p)]))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })),
+  review: upstream.filter((p) => p.state === 'open').length,
+};
 
 // ── svg helpers ──────────────────────────────────────────────────────────────
 const themes = {
-  dark: { bg: '#0d1117', panel: '#161b22', bar: '#1c2129', border: '#30363d', text: '#e6edf3', text2: '#b1bac4', muted: '#8b949e', faint: '#484f58', accent: '#2ec4b6', violet: '#a78bfa', amber: '#f5b544', green: '#4ade80', blue: '#79c0ff', rose: '#fb7185' },
-  light: { bg: '#ffffff', panel: '#f6f8fa', bar: '#eaeef2', border: '#d0d7de', text: '#1f2328', text2: '#424a53', muted: '#656d76', faint: '#afb8c1', accent: '#0d9488', violet: '#7c3aed', amber: '#b45309', green: '#15803d', blue: '#0969da', rose: '#e11d48' },
+  dark: { bg: '#0d1117', tile: '#161b22', glow: .13, panel: '#161b22', bar: '#1c2129', border: '#30363d', text: '#e6edf3', text2: '#b1bac4', muted: '#8b949e', faint: '#484f58', accent: '#2ec4b6', violet: '#a78bfa', amber: '#f5b544', green: '#4ade80', blue: '#79c0ff', rose: '#fb7185' },
+  light: { bg: '#ffffff', tile: '#ffffff', glow: .09, panel: '#f6f8fa', bar: '#eaeef2', border: '#d0d7de', text: '#1f2328', text2: '#424a53', muted: '#656d76', faint: '#afb8c1', accent: '#0d9488', violet: '#7c3aed', amber: '#b45309', green: '#15803d', blue: '#0969da', rose: '#e11d48' },
 };
 const x = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const MONO = `ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace`;
 const SANS = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
 const f = (n) => +n.toFixed(3);
-// Appear at `t` seconds. Base opacity stays 1 for non-animating renderers.
-const appear = (t) => `<animate attributeName="opacity" values="0;0;1" keyTimes="0;${f(t / (t + 0.06))};1" dur="${f(t + 0.06)}s" fill="freeze"/>`;
 
-// ── terminal ─────────────────────────────────────────────────────────────────
-function terminal(th) {
-  const W = 880, lh = 21, pad = 22, top = 44, cw = 8.1;
-  const rows = [];
-  let t = 0.5;
-  const cmd = (text) => {
-    const d = Math.max(0.45, text.length * 0.032);
-    rows.push({ kind: 'cmd', text, t, d });
-    t += d + 0.3;
+// ── header ───────────────────────────────────────────────────────────────────
+function header(th) {
+  const W = 880, H = 372, pad = 28;
+  const up = (t, y) => `<animate attributeName="opacity" values="0;0;1" keyTimes="0;${f(t / (t + 0.4))};1" dur="${f(t + 0.4)}s" fill="freeze"/>${y ? `<animateTransform attributeName="transform" type="translate" values="0 ${y};0 ${y};0 0" keyTimes="0;${f(t / (t + 0.4))};1" dur="${f(t + 0.4)}s" fill="freeze"/>` : ''}`;
+
+  const tiles = [
+    [stats.merged, 'merged upstream PRs'],
+    [stats.reviewed, 'pull requests reviewed'],
+    [stats.releases, 'releases with my code'],
+    [stats.orgs.length, 'open source projects'],
+  ];
+  const gap = 14, tw = (W - 2 * pad - gap * (tiles.length - 1)) / tiles.length;
+  const tile = ([n, label], i) => {
+    const tx = f(pad + i * (tw + gap));
+    return `<g>${up(0.75 + i * 0.1, 8)}<rect x="${tx}" y="178" width="${f(tw)}" height="86" rx="10" fill="${th.tile}" stroke="${th.border}"/>
+<text x="${f(tx + 18)}" y="220" font-size="34" font-weight="700" fill="url(#g)">${n}</text>
+<text x="${f(tx + 18)}" y="246" font-size="14" fill="${th.muted}">${x(label)}</text></g>`;
   };
-  const out = (parts) => { rows.push({ kind: 'out', parts, t }); t += 0.07; };
-  const gap = () => rows.push({ kind: 'gap' });
 
-  cmd('whoami');
-  out([[data.whoami, 'text2']]);
-  gap();
-  cmd('kubectl get contributions -n open-source');
-  out([['NAME', 'muted', 0], ['MERGED', 'muted', 190], ['STATUS', 'muted', 270], ['NOTE', 'muted', 360]]);
-  const stColor = { shipped: 'accent', merged: 'violet', collab: 'green', review: 'amber', reported: 'blue' };
-  for (const r of data.terminal) {
-    const m = count(r.repos, 'merged');
-    out([[r.name, 'text2', 0], [m ? String(m) : '-', 'text', 190], [r.status, stColor[r.status] ?? 'text2', 270], [r.note, 'muted', 360]]);
-  }
-  gap();
-  cmd(`grep -r "@${data.user}" release-notes/`);
-  for (const r of notes.slice(0, 7)) out([[r.tag, 'accent', 0], [r.text.length > 76 ? `${r.text.slice(0, 75)}…` : r.text, 'text2', 190]]);
-  gap();
-  cmd('cat now.json');
-  const json = now;
-  out([['{', 'text2']]);
-  const keys = Object.keys(json);
-  keys.forEach((k, i) => {
-    const v = json[k];
-    const val = Array.isArray(v) ? `[${v.map((s) => `"${s}"`).join(', ')}]` : `"${v}"`;
-    rows.push({ kind: 'span', indent: 2 * cw, segs: [[`"${k}"`, 'blue'], [': ', 'text2'], [val + (i < keys.length - 1 ? ',' : ''), 'amber']], t });
-    t += 0.07;
-  });
-  out([['}', 'text2']]);
-  gap();
-  rows.push({ kind: 'prompt', t });
-
-  const H = top + pad + rows.length * lh + pad - 6;
-  const prompt = 'salman@env:~$ ';
-  let y = top + pad + 14;
-  const body = [];
-  rows.forEach((r, i) => {
-    if (r.kind === 'gap') { y += lh * 0.6; return; }
-    if (r.kind === 'cmd') {
-      const w = r.text.length * cw + 12;
-      body.push(`<g>${appear(r.t)}<text x="${pad}" y="${y}" fill="${th.accent}">${x(prompt)}</text>
-  <clipPath id="c${i}"><rect x="${pad + prompt.length * cw}" y="${y - 15}" height="20" width="${f(w)}"><animate attributeName="width" values="0;0;${f(w)}" keyTimes="0;${f(r.t / (r.t + r.d))};1" dur="${f(r.t + r.d)}s" fill="freeze"/></rect></clipPath>
-  <text x="${pad + prompt.length * cw}" y="${y}" fill="${th.text}" clip-path="url(#c${i})" font-weight="600">${x(r.text)}</text></g>`);
-    } else if (r.kind === 'out') {
-      body.push(`<g>${appear(r.t)}${r.parts.map(([s, c, dx = 0]) => `<text x="${f(pad + dx)}" y="${y}" fill="${th[c]}">${x(s)}</text>`).join('')}</g>`);
-    } else if (r.kind === 'span') {
-      body.push(`<g>${appear(r.t)}<text x="${f(pad + r.indent)}" y="${y}">${r.segs.map(([s, c]) => `<tspan fill="${th[c]}">${x(s)}</tspan>`).join('')}</text></g>`);
-    } else if (r.kind === 'prompt') {
-      body.push(`<g>${appear(r.t)}<text x="${pad}" y="${y}" fill="${th.accent}">${x(prompt)}</text><rect x="${f(pad + prompt.length * cw)}" y="${y - 13}" width="8" height="16" fill="${th.accent}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect></g>`);
-    }
-    y += lh;
+  // One chip per project, alphabetical, stretched to fill the row.
+  const cg = 8, room = W - 2 * pad - cg * (stats.orgs.length - 1);
+  const chars = stats.orgs.reduce((n, o) => n + o.length, 0);
+  const size = Math.min(14, (room - stats.orgs.length * 16) / (chars * 0.6));
+  const inner = (room - chars * size * 0.6) / stats.orgs.length;
+  let cx = pad;
+  const chips = stats.orgs.map((o) => {
+    const w = o.length * size * 0.6 + inner;
+    const s = `<rect x="${f(cx)}" y="280" width="${f(w)}" height="30" rx="15" fill="none" stroke="${th.border}"/><text x="${f(cx + w / 2)}" y="${f(295 + size * 0.35)}" font-size="${f(size)}" text-anchor="middle" fill="${th.text2}">${x(o)}</text>`;
+    cx += w + cg;
+    return s;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami, open source contributions, release credits, now.json">
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${th.panel}" stroke="${th.border}"/>
-<path d="M.5 12.5a12 12 0 0 1 12-12h${W - 25}a12 12 0 0 1 12 12V${top}H.5z" fill="${th.bar}"/>
-<line x1="0" y1="${top}" x2="${W}" y2="${top}" stroke="${th.border}"/>
-<circle cx="22" cy="22" r="6" fill="#ff5f57"/><circle cx="42" cy="22" r="6" fill="#febc2e"/><circle cx="62" cy="22" r="6" fill="#28c840"/>
-<text x="84" y="26.5" font-family="${MONO}" font-size="12.5" fill="${th.muted}">salman@env: ~</text>
-<text x="${W - 22}" y="26.5" font-family="${MONO}" font-size="12" fill="${th.muted}" text-anchor="end">${stats.merged} merged upstream · ${stats.orgs} orgs</text>
-<g font-family="${MONO}" font-size="13.5" xml:space="preserve">
-${body.join('\n')}
+  const cmd = 'whoami', px = pad + 14 * 8.4;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${x(`${data.name}. ${data.tagline} ${tiles.map((t) => t.join(' ')).join(', ')}: ${stats.orgs.join(', ')}.`)}">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${th.accent}"/><stop offset="1" stop-color="${th.violet}"/></linearGradient>
+<radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="translate(90 40) scale(460 260)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${th.accent}" stop-opacity="${th.glow}"/><stop offset="1" stop-color="${th.accent}" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx="0" cy="0" r="1" gradientTransform="translate(820 60) scale(420 260)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${th.violet}" stop-opacity="${th.glow}"/><stop offset="1" stop-color="${th.violet}" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${th.bg}"/>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="url(#a)"/>
+<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="url(#b)" stroke="${th.border}"/>
+<circle cx="${pad + 6}" cy="27" r="5.5" fill="#ff5f57"/><circle cx="${pad + 25}" cy="27" r="5.5" fill="#febc2e"/><circle cx="${pad + 44}" cy="27" r="5.5" fill="#28c840"/>
+<g font-family="${MONO}" font-size="14">
+<text x="${pad}" y="70" fill="${th.accent}" xml:space="preserve">salman@env:~$</text>
+<clipPath id="c"><rect x="${px}" y="54" height="24" width="90"><animate attributeName="width" values="0;0;90" keyTimes="0;.3;1" dur=".6s" fill="freeze"/></rect></clipPath>
+<text x="${px}" y="70" fill="${th.text}" font-weight="600" clip-path="url(#c)">${cmd}</text>
 </g>
-</svg>`;
-}
-
-// ── trace ────────────────────────────────────────────────────────────────────
-function trace(th) {
-  const W = 880, L = 200, R = W - 24, rowH = 30, head = 42, axis = 30;
-  const toM = (s) => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
-  const d = new Date();
-  const nowM = d.getFullYear() * 12 + d.getMonth();
-  const w0 = toM(data.trace.window[0]);
-  const w1 = Math.max(toM(data.trace.window[1]), nowM + 2);
-  const px = (m) => L + ((m - w0) / (w1 - w0)) * (R - L);
-  const color = { work: th.accent, oss: th.violet, edu: th.blue, award: th.amber };
-  const dur = (a, b) => { const n = b - a + 1; const y = Math.floor(n / 12), mo = n % 12; return [y && `${y}y`, mo && `${mo}mo`].filter(Boolean).join(' '); };
-  const spans = [...data.trace.spans].sort((a, b) => toM(a.start) - toM(b.start));
-  const H = head + axis + (spans.length + 1) * rowH + 40;
-  const y0 = head + axis;
-  const years = [];
-  for (let yy = Math.ceil(w0 / 12); yy * 12 <= w1; yy++) years.push(yy);
-
-  const grid = years.map((yy) => `<line x1="${f(px(yy * 12))}" y1="${head}" x2="${f(px(yy * 12))}" y2="${y0 + (spans.length + 1) * rowH}" stroke="${th.border}" stroke-dasharray="2 4"/>${Math.abs(px(yy * 12) - px(nowM + 1)) < 34 ? '' : `<text x="${f(px(yy * 12))}" y="${head + 19}" text-anchor="middle" fill="${th.muted}">${yy}</text>`}`).join('');
-  const nowX = f(px(nowM + 1));
-  const rootRow = `<text x="20" y="${y0 + 19}"><tspan fill="${th.text}" font-weight="700">salman</tspan><tspan fill="${th.muted}"> career</tspan></text><rect x="${L}" y="${y0 + 11}" width="${f(nowX - L)}" height="8" rx="4" fill="${th.faint}" opacity=".5"/>`;
-
-  const rows = spans.map((s, i) => {
-    const a = toM(s.start), b = s.end ? toM(s.end) : nowM, live = !s.end;
-    const y = y0 + (i + 1) * rowH;
-    const bx = f(px(a)), bw = f(Math.max(px(b + 1) - px(a), 5));
-    const c = color[s.kind];
-    const label = live ? `${dur(a, b)} · live` : dur(a, b);
-    const right = bx + bw + 8 + label.length * 6.6 < W - 4;
-    const lx = right ? bx + bw + (live ? 12 : 8) : bx - 8;
-    const k = f(0.35 + i * 0.09);
-    return `<g>
-<text x="20" y="${y + 19}"><tspan fill="${th.faint}">${i === spans.length - 1 ? '└─ ' : '├─ '}</tspan><tspan fill="${th.text}" font-weight="600">${x(s.service)}</tspan><tspan fill="${th.muted}"> ${x(s.op)}</tspan></text>
-<rect x="${bx}" y="${y + 9}" width="${bw}" height="12" rx="3" fill="${c}" fill-opacity=".28" stroke="${c}"><animate attributeName="width" values="0;0;${bw}" keyTimes="0;${f(k / (k + 0.7))};1" dur="${f(k + 0.7)}s" fill="freeze"/></rect>
-${live ? `<circle cx="${f(bx + bw)}" cy="${y + 15}" r="4" fill="${c}"><animate attributeName="r" values="3.5;5.5;3.5" dur="2s" repeatCount="indefinite"/></circle>` : ''}
-<text x="${f(lx)}" y="${y + 19}" fill="${th.text2}" text-anchor="${right ? 'start' : 'end'}" font-size="11">${label}</text>
-</g>`;
-  });
-
-  const legend = Object.entries({ work: 'work', oss: 'open source', edu: 'education', award: 'award' })
-    .map(([k, v], i) => `<rect x="${20 + i * 120}" y="${H - 24}" width="10" height="10" rx="2" fill="${color[k]}"/><text x="${36 + i * 120}" y="${H - 15}" fill="${th.muted}">${v}</text>`)
-    .join('');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Career rendered as a distributed trace">
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${th.panel}" stroke="${th.border}"/>
-<g font-family="${MONO}" font-size="12" xml:space="preserve">
-<text x="20" y="27"><tspan fill="${th.text}" font-weight="700">salman.career</tspan><tspan fill="${th.muted}">   ${spans.length} spans · ${stats.merged} merged upstream PRs</tspan></text>
-<text x="${W - 20}" y="27" fill="${th.muted}" text-anchor="end">service · operation → time</text>
-<line x1="0" y1="${head}" x2="${W}" y2="${head}" stroke="${th.border}"/>
-${grid}
-<line x1="${nowX}" y1="${head + 26}" x2="${nowX}" y2="${y0 + (spans.length + 1) * rowH}" stroke="${th.green}" stroke-opacity=".6"/>
-<text x="${nowX}" y="${head + 19}" text-anchor="middle" fill="${th.green}">now</text>
-${rootRow}
-${rows.join('\n')}
-${legend}
+<g font-family="${SANS}">
+<g>${up(0.5, 6)}<text x="${pad}" y="118" font-size="38" font-weight="700" letter-spacing="-.5" fill="${th.text}">${x(data.name)}</text>
+<text x="${pad}" y="150" font-size="17" fill="${th.text2}">${x(data.tagline)}</text></g>
+${tiles.map(tile).join('\n')}
 </g>
+<g font-family="${MONO}">${up(1.2)}${chips.join('\n')}</g>
+<g font-family="${SANS}" font-size="14">${up(1.35)}<circle cx="${pad + 5}" cy="339" r="4" fill="${th.green}"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle><text x="${pad + 18}" y="344" fill="${th.text2}">${x(data.now)}</text><text x="${W - pad}" y="344" text-anchor="end" fill="${th.muted}">${x(data.also)}</text></g>
 </svg>`;
 }
 
@@ -253,7 +184,8 @@ const searchUrl = (repos, extra) => `https://github.com/search?type=pullrequests
 function ossTable() {
   const lines = ['| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Project | Merged | What I did |', '| :-: | :-- | :-: | :-- |'];
   const covered = new Set();
-  for (const o of data.oss) {
+  // Most merged first, so the order comes from the data.
+  for (const o of [...data.oss].sort((a, b) => count(b.repos, 'merged') - count(a.repos, 'merged'))) {
     o.repos.forEach((r) => covered.add(lc(r)));
     const m = count(o.repos, 'merged');
     const open = count(o.repos, 'open');
@@ -267,7 +199,7 @@ function ossTable() {
 }
 
 function statsLine() {
-  return `**${stats.merged}** merged upstream PRs across **${stats.orgs}** orgs · **${stats.review}** in review · code in **Jenkins Weekly 2.565** and **LTS 2.568.1**`;
+  return `**${stats.merged}** merged upstream PRs across **${stats.orgs.length}** projects · **${stats.review}** in review · code in **Jenkins Weekly 2.565** and **LTS 2.568.1**`;
 }
 
 function changelog() {
@@ -297,12 +229,11 @@ async function put(path, content) {
 
 await mkdir(at('assets'), { recursive: true });
 for (const [name, th] of Object.entries(themes)) {
-  await put(`assets/terminal-${name}.svg`, terminal(th));
-  await put(`assets/trace-${name}.svg`, trace(th));
+  await put(`assets/terminal-${name}.svg`, header(th));
 }
 let readme = await readFile(at('README.md'), 'utf8');
 readme = region(readme, 'stats', statsLine());
 readme = region(readme, 'oss', ossTable());
 readme = region(readme, 'log', changelog());
 await put('README.md', readme);
-console.log(`merged=${stats.merged} orgs=${stats.orgs} review=${stats.review} changelog=${fromSite.log.length}`);
+console.log(`merged=${stats.merged} reviewed=${stats.reviewed} releases=${stats.releases} orgs=${stats.orgs.length} review=${stats.review} changelog=${fromSite.log.length}`);
