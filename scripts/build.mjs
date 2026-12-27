@@ -48,37 +48,12 @@ async function site() {
   }
 }
 
-// Lines in upstream release notes that credit this user, newest first.
-// Uses data.releases alone if GitHub can't be reached.
-async function credits() {
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': `${data.user}-profile` };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const lists = await Promise.all(data.releaseRepos.map(async (repo) => {
-    const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers, signal: AbortSignal.timeout(20000) });
-    if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo} releases`);
-    const name = repo.split('/')[1].replace(/-plugin$/, '');
-    return (await res.json()).filter((r) => !r.draft).flatMap((r) => String(r.body ?? '')
-      .split('\n')
-      .filter((l) => lc(l).includes(`@${lc(data.user)}`) && /#\d+|\/pull\/\d+/.test(l))
-      .map((l) => ({
-        date: r.published_at,
-        tag: `${name}-${r.tag_name.replace(`${name}-`, '').replace(/\.v[0-9a-f_]+$/, '')}`,
-        text: l.trim().replace(/`/g, '').replace(/^[\s*-]+/, '').replace(/\s*(\(\[?#\d+.*|@\S+.*|by @.*|in https?:.*)$/, '').replace(/\s*\([^)]*\)$/, '').trim(),
-      })));
-  }));
-  const live = lists.flat();
-  // The API returns the latest 100 releases, so older credits stay listed in data.releases.
-  const older = data.releases.filter((r) => !live.some((l) => l.tag === r.tag));
-  return [...live, ...older].sort((a, b) => b.date.localeCompare(a.date));
-}
-
 const prs = await github().catch((e) => {
   console.error(`github: ${e.message}. Leaving files untouched.`);
   process.exit(0);
 });
 const fromSite = await site();
 const now = data.now;
-const notes = await credits().catch((e) => { console.error(`releases: ${e.message}. Using data.releases.`); return data.releases; });
 
 const upstream = prs.filter((p) => data.upstreamOwners.includes(lc(p.repo.split('/')[0])));
 const merged = upstream.filter((p) => p.state === 'merged');
@@ -118,29 +93,19 @@ function terminal(th) {
   cmd('kubectl get contributions -n open-source');
   out([['NAME', 'muted', 0], ['MERGED', 'muted', 190], ['STATUS', 'muted', 270], ['NOTE', 'muted', 360]]);
   const stColor = { shipped: 'accent', merged: 'violet', collab: 'green', review: 'amber', reported: 'blue' };
-  for (const r of data.terminal) {
+  for (const r of [...data.terminal].sort((a, b) => count(b.repos, 'merged') - count(a.repos, 'merged'))) {
     const m = count(r.repos, 'merged');
     out([[r.name, 'text2', 0], [m ? String(m) : '-', 'text', 190], [r.status, stColor[r.status] ?? 'text2', 270], [r.note, 'muted', 360]]);
   }
   gap();
-  cmd(`grep -r "@${data.user}" release-notes/`);
-  for (const r of notes.slice(0, 7)) out([[r.tag, 'accent', 0], [r.text.length > 76 ? `${r.text.slice(0, 75)}…` : r.text, 'text2', 190]]);
-  gap();
   cmd('cat now.json');
-  const json = now;
-  out([['{', 'text2']]);
-  const keys = Object.keys(json);
-  keys.forEach((k, i) => {
-    const v = json[k];
-    const val = Array.isArray(v) ? `[${v.map((s) => `"${s}"`).join(', ')}]` : `"${v}"`;
-    rows.push({ kind: 'span', indent: 2 * cw, segs: [[`"${k}"`, 'blue'], [': ', 'text2'], [val + (i < keys.length - 1 ? ',' : ''), 'amber']], t });
-    t += 0.07;
-  });
-  out([['}', 'text2']]);
+  const segs = Object.entries(now).flatMap(([k, v], i) => [[`${i ? ', ' : ' '}`, 'text2'], [`"${k}"`, 'blue'], [': ', 'text2'], [`"${v}"`, 'amber']]);
+  rows.push({ kind: 'span', indent: 0, segs: [['{', 'text2'], ...segs, [' }', 'text2']], t });
+  t += 0.07;
   gap();
   rows.push({ kind: 'prompt', t });
 
-  const H = top + pad + rows.length * lh + pad - 6;
+  const H = Math.round(top + pad + rows.reduce((h, r) => h + (r.kind === 'gap' ? lh * 0.6 : lh), 0) + pad - 6);
   const prompt = 'salman@env:~$ ';
   let y = top + pad + 14;
   const body = [];
@@ -161,7 +126,7 @@ function terminal(th) {
     y += lh;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami, open source contributions, release credits, now.json">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami, open source contributions, now.json">
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${th.panel}" stroke="${th.border}"/>
 <path d="M.5 12.5a12 12 0 0 1 12-12h${W - 25}a12 12 0 0 1 12 12V${top}H.5z" fill="${th.bar}"/>
 <line x1="0" y1="${top}" x2="${W}" y2="${top}" stroke="${th.border}"/>

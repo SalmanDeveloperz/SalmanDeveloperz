@@ -5,31 +5,17 @@
   "whoami": "software engineer · open source contributor and mentor · GSoC 2025 @ FOSSology",
 
   "now": {
-    "shipping": "Software Engineer @ 9D Technologies",
-    "reviewing": "apache/fineract-backoffice-ui, jenkinsci/jenkins, OWASP/Nest",
-    "mentoring": "open source newcomers @ Dev Weekends",
-    "focus": "web accessibility, containers, pipeline security"
+    "shipping": "9D Technologies",
+    "mentoring": "Dev Weekends"
   },
-
-  "releaseRepos": ["jenkinsci/jenkins", "jenkinsci/docker", "jenkinsci/theme-manager-plugin"],
-  "releases": [
-    { "date": "2026-11-17", "tag": "jenkins-2.591", "text": "Add ARIA roles to Tippy dropdowns for screen reader support" },
-    { "date": "2026-07-09", "tag": "docker-2.568.1", "text": "Add environment variable substitution for reference configuration files" },
-    { "date": "2026-06-10", "tag": "docker-2.568", "text": "Add environment variable substitution support to jenkins-support.psm1" },
-    { "date": "2026-05-19", "tag": "docker-2.565", "text": "Add environment variable substitution for reference configuration files" },
-    { "date": "2026-03-10", "tag": "jenkins-2.554", "text": "Fix keyboard navigation scrolling in dropdowns" },
-    { "date": "2026-03-03", "tag": "theme-manager-343", "text": "Fix keyboard navigation for theme picker in dropdown" }
-  ],
 
   "upstreamOwners": ["apache", "jenkinsci", "jenkins-infra", "fossology", "owasp", "numfocus", "typo3bestpractices", "sktime", "aeon-toolkit", "dragonflydb", "meshery"],
 
   "terminal": [
-    { "name": "jenkinsci/jenkins", "repos": ["jenkinsci/jenkins", "jenkinsci/theme-manager-plugin", "jenkins-infra/jenkins.io"], "status": "shipped", "note": "screen reader + keyboard fixes · 2.591, 2.554" },
-    { "name": "jenkinsci/docker", "repos": ["jenkinsci/docker"], "status": "shipped", "note": "env var substitution · LTS 2.568.1" },
-    { "name": "jenkinsci/jenkins-lint", "repos": ["jenkinsci/jenkins-lint"], "status": "reported", "note": "4 secret + injection gaps · fixed in 2.4.3, 2.4.4, 2.6.2" },
-    { "name": "apache/fineract-ui", "repos": ["apache/fineract-backoffice-ui"], "status": "merged", "note": "accessible names for form fields · PR reviews" },
     { "name": "fossology", "repos": ["fossology/fossology", "fossology/gsoc"], "status": "merged", "note": "GSoC 2025 · monolith to 10+ services on k8s" },
-    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "review", "note": "PR reviews · accessibility reports" }
+    { "name": "jenkins", "repos": ["jenkinsci/jenkins", "jenkinsci/docker", "jenkinsci/theme-manager-plugin", "jenkins-infra/jenkins.io"], "status": "shipped", "note": "accessibility + Docker image · in 6 releases" },
+    { "name": "apache/fineract", "repos": ["apache/fineract-backoffice-ui"], "status": "merged", "note": "accessibility + PR reviews" },
+    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "review", "note": "PR reviews + accessibility reports" }
   ],
 
   "oss": [

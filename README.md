@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
-    <img alt="Terminal with my open source contributions, release credits and current work" src="./assets/terminal-light.svg" width="100%">
+    <img alt="Terminal with my open source contributions and current work" src="./assets/terminal-light.svg" width="100%">
   </picture>
 </a>
 
@@ -247,7 +247,7 @@ I spent a summer building a complete microservices infrastructure for FOSSology:
 ## How I build with LLMs
 
 - **Fixed output.** The model answers in a strict JSON schema, and anything else counts as a failure.
-- **Fallback that always works.** No key, a failed call or bad JSON, and a deterministic engine does the analysis instead.
+- **Deterministic fallback.** No key, a failed call or bad JSON, and a rule-based engine does the analysis instead.
 - **Keys stay on the server.** The browser never sees them.
 
 <sub>From [failuretwin-ai#12](https://github.com/kaulastudies/failuretwin-ai/pull/12).</sub>
