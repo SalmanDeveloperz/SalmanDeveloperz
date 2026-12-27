@@ -26,15 +26,6 @@ Software Engineer @ **9D Technologies**. I write Python and FastAPI services, th
 <tr>
 <td width="50%" valign="top">
 
-<img src="https://github.com/jenkinsci.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[Jenkins Docker image](https://github.com/jenkinsci/docker/pull/2250)** &nbsp;<sub>`upstream`</sub>
-
-Env var substitution for config files, on Linux and Windows. Closed a request open since 2017.
-
-<sub>🚢 LTS 2.568.1 · <a href="https://github.com/jenkinsci/docker/pull/2250">#2250 ↗</a> · <a href="https://github.com/jenkinsci/docker/pull/2365">#2365 ↗</a></sub>
-
-</td>
-<td width="50%" valign="top">
-
 <img src="https://github.com/fossology.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[FOSSology on K8s](https://github.com/SalmanDeveloperz/GSoC-2025)** &nbsp;<sub>`GSoC 2025`</sub>
 
 Scheduler, database and agents split into 10+ Kubernetes services, built with CMake instead of Make.
@@ -42,28 +33,6 @@ Scheduler, database and agents split into 10+ Kubernetes services, built with CM
 <sub>☸️ −40% build time · <a href="https://summerofcode.withgoogle.com/archive/2025/projects/MjOyiOj7">Final report ↗</a></sub>
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<img src="https://github.com/open-telemetry.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[PoS-OTel](https://github.com/SalmanDeveloperz/PoS-OTel)** &nbsp;<sub>`observability`</sub>
-
-Tail sampling for Jenkins traces. Keeps every failed or slow build and 20% of the rest.
-
-<sub>📉 −81% trace data over 9 runs · <a href="https://github.com/SalmanDeveloperz/PoS-OTel">Source ↗</a> · <a href="https://salman-ch.netlify.app/#pos-otel">Simulator ↗</a></sub>
-
-</td>
-<td width="50%" valign="top">
-
-<img src="https://github.com/SigNoz.png?size=64" width="24" height="24" align="absmiddle" alt=""> **[SigNoz AI SRE](https://github.com/SalmanDeveloperz/signoz-ai-sre)** &nbsp;<sub>`LLM agent`</sub>
-
-Self-healing loop for SigNoz alerts. Rules fix known failures, a guarded LLM looks at the rest.
-
-<sub>🤖 Gemini · Claude · GPT · <a href="https://github.com/SalmanDeveloperz/signoz-ai-sre">Source ↗</a> · <a href="https://salman-ch.netlify.app/#ai">Watch it run ↗</a></sub>
-
-</td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <img src="./assets/logos/qelvo.svg" width="24" height="24" align="absmiddle" alt=""> **[Qelvo](https://qelvo.vercel.app/)** &nbsp;<sub>`resume builder`</sub>
@@ -73,6 +42,8 @@ Bring your PDF or DOCX resume, then edit it as code or as a form. No account, no
 <sub>🟢 Live · <a href="https://qelvo.vercel.app/">App ↗</a> · <a href="https://github.com/SalmanDeveloperz/qelvo">Source ↗</a></sub>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 <img src="./assets/logos/pdf-scanner.webp" width="24" height="24" align="absmiddle" alt=""> **[PDF Scanner Web](https://docs-scan.netlify.app/)** &nbsp;<sub>`9D Technologies`</sub>
@@ -82,8 +53,6 @@ Bring your PDF or DOCX resume, then edit it as code or as a form. No account, no
 <sub>🟢 Live · <a href="https://docs-scan.netlify.app/">App ↗</a> · <a href="https://github.com/SalmanDeveloperz/PDF-Scanner">Source ↗</a></sub>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <img src="./assets/logos/ezvor.svg" width="24" height="24" align="absmiddle" alt=""> **[Ezvor](https://ezvor.lovable.app)** &nbsp;<sub>`full stack`</sub>
@@ -91,15 +60,6 @@ Bring your PDF or DOCX resume, then edit it as code or as a form. No account, no
 Career platform that scores readiness only from work a judge has verified, with a 3,977-problem DSA arena.
 
 <sub>🟢 Live · <a href="https://ezvor.lovable.app">App ↗</a> · <a href="https://github.com/ezvor/ezvor">Source ↗</a></sub>
-
-</td>
-<td width="50%" valign="top">
-
-<img src="./assets/logos/portfolio.svg" width="24" height="24" align="absmiddle" alt=""> **[Portfolio](https://salman-ch.netlify.app)** &nbsp;<sub>`Astro`</sub>
-
-My site, with a working terminal and an in-browser BM25 "ask my résumé" search.
-
-<sub>🟢 Live · <a href="https://salman-ch.netlify.app">Site ↗</a> · <a href="https://github.com/SalmanDeveloperz/web">Source ↗</a></sub>
 
 </td>
 </tr>
