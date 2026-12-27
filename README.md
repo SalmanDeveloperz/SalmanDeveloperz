@@ -246,12 +246,11 @@ I spent a summer building a complete microservices infrastructure for FOSSology:
 
 ## How I build with LLMs
 
-- **Rules first.** Known failures take a plain `if/else`. The model only gets what's left.
-- **Guardrails outside the model.** A short action allowlist, read-only tools and a hard timeout.
-- **Every call is traced.** Model, tokens and tool calls, next to the infra they looked at.
-- **Safe fallback.** No key, a timeout or a bad answer means "needs a human".
+- **Fixed output.** The model answers in a strict JSON schema, and anything else counts as a failure.
+- **Fallback that always works.** No key, a failed call or bad JSON, and a deterministic engine does the analysis instead.
+- **Keys stay on the server.** The browser never sees them.
 
-<sub>From [SigNoz AI SRE](https://github.com/SalmanDeveloperz/signoz-ai-sre) and [failuretwin-ai#12](https://github.com/kaulastudies/failuretwin-ai/pull/12).</sub>
+<sub>From [failuretwin-ai#12](https://github.com/kaulastudies/failuretwin-ai/pull/12).</sub>
 
 ## Recognition
 
