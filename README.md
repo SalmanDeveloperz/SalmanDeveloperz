@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
-    <img alt="Muhammad Salman, software engineer. Live counts of merged upstream pull requests, reviews, releases and open source projects." src="./assets/terminal-light.svg" width="100%">
+    <img alt="Terminal with my open source contributions, release credits and current work" src="./assets/terminal-light.svg" width="100%">
   </picture>
 </a>
 
@@ -108,8 +108,6 @@ My site, with a working terminal and an in-browser BM25 "ask my résumé" search
 **Also:** [Stremo](https://github.com/ezvor/stremo), public-domain cinema from the Internet Archive. [Every repo →](https://github.com/SalmanDeveloperz?tab=repositories)
 
 ## Upstream
-
-Counts come from the GitHub API and refresh daily, so nothing here is typed by hand.
 
 <!--oss:start-->
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Project | Merged | What I did |
