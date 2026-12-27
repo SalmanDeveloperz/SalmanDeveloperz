@@ -53,7 +53,6 @@ const prs = await github().catch((e) => {
   process.exit(0);
 });
 const fromSite = await site();
-const now = data.now;
 
 const upstream = prs.filter((p) => data.upstreamOwners.includes(lc(p.repo.split('/')[0])));
 const merged = upstream.filter((p) => p.state === 'merged');
@@ -90,18 +89,8 @@ function terminal(th) {
   cmd('whoami');
   out([[data.whoami, 'text2']]);
   gap();
-  cmd('kubectl get contributions -n open-source');
-  out([['NAME', 'muted', 0], ['MERGED', 'muted', 190], ['STATUS', 'muted', 270], ['NOTE', 'muted', 360]]);
-  const stColor = { shipped: 'accent', merged: 'violet', collab: 'green', review: 'amber', reported: 'blue' };
-  for (const r of [...data.terminal].sort((a, b) => count(b.repos, 'merged') - count(a.repos, 'merged'))) {
-    const m = count(r.repos, 'merged');
-    out([[r.name, 'text2', 0], [m ? String(m) : '-', 'text', 190], [r.status, stColor[r.status] ?? 'text2', 270], [r.note, 'muted', 360]]);
-  }
-  gap();
-  cmd('cat now.json');
-  const segs = Object.entries(now).flatMap(([k, v], i) => [[`${i ? ', ' : ' '}`, 'text2'], [`"${k}"`, 'blue'], [': ', 'text2'], [`"${v}"`, 'amber']]);
-  rows.push({ kind: 'span', indent: 0, segs: [['{', 'text2'], ...segs, [' }', 'text2']], t });
-  t += 0.07;
+  cmd('cat about.yaml');
+  for (const [k, v] of Object.entries(data.about)) out([[`${k}:`, 'blue', 0], [v, 'text2', 130]]);
   gap();
   rows.push({ kind: 'prompt', t });
 
@@ -126,13 +115,13 @@ function terminal(th) {
     y += lh;
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Terminal: whoami, open source contributions, now.json">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${x(`Terminal: ${data.whoami}. ${Object.entries(data.about).map((e) => e.join(': ')).join('. ')}`)}">
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${th.panel}" stroke="${th.border}"/>
 <path d="M.5 12.5a12 12 0 0 1 12-12h${W - 25}a12 12 0 0 1 12 12V${top}H.5z" fill="${th.bar}"/>
 <line x1="0" y1="${top}" x2="${W}" y2="${top}" stroke="${th.border}"/>
 <circle cx="22" cy="22" r="6" fill="#ff5f57"/><circle cx="42" cy="22" r="6" fill="#febc2e"/><circle cx="62" cy="22" r="6" fill="#28c840"/>
 <text x="84" y="26.5" font-family="${MONO}" font-size="12.5" fill="${th.muted}">salman@env: ~</text>
-<text x="${W - 22}" y="26.5" font-family="${MONO}" font-size="12" fill="${th.muted}" text-anchor="end">${stats.merged} merged upstream · ${stats.orgs} orgs</text>
+<text x="${W - 22}" y="26.5" font-family="${MONO}" font-size="12" fill="${th.muted}" text-anchor="end">${x(data.site.replace('https://', ''))}</text>
 <g font-family="${MONO}" font-size="13.5" xml:space="preserve">
 ${body.join('\n')}
 </g>

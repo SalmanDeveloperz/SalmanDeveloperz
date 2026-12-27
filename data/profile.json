@@ -4,19 +4,16 @@
 
   "whoami": "software engineer · open source contributor and mentor · GSoC 2025 @ FOSSology",
 
-  "now": {
-    "shipping": "9D Technologies",
-    "mentoring": "Dev Weekends"
+  "about": {
+    "work": "Software Engineer @ 9D Technologies",
+    "backend": "Python, FastAPI, Node.js, PostgreSQL",
+    "platform": "Docker, Kubernetes, CI/CD, OpenTelemetry",
+    "upstream": "Apache Fineract, FOSSology, Jenkins, OWASP Nest",
+    "focus": "accessibility, containers, pipeline security",
+    "mentoring": "open source newcomers @ Dev Weekends"
   },
 
   "upstreamOwners": ["apache", "jenkinsci", "jenkins-infra", "fossology", "owasp", "numfocus", "typo3bestpractices", "sktime", "aeon-toolkit", "dragonflydb", "meshery"],
-
-  "terminal": [
-    { "name": "fossology", "repos": ["fossology/fossology", "fossology/gsoc"], "status": "merged", "note": "GSoC 2025 · monolith to 10+ services on k8s" },
-    { "name": "jenkins", "repos": ["jenkinsci/jenkins", "jenkinsci/docker", "jenkinsci/theme-manager-plugin", "jenkins-infra/jenkins.io"], "status": "shipped", "note": "accessibility + Docker image · in 6 releases" },
-    { "name": "apache/fineract", "repos": ["apache/fineract-backoffice-ui"], "status": "merged", "note": "accessibility + PR reviews" },
-    { "name": "owasp/nest", "repos": ["OWASP/Nest"], "status": "review", "note": "PR reviews + accessibility reports" }
-  ],
 
   "oss": [
     {
@@ -27,7 +24,7 @@
     {
       "name": "FOSSology", "avatar": "fossology", "href": "https://github.com/fossology/fossology",
       "repos": ["fossology/fossology", "fossology/gsoc"],
-      "what": "GSoC 2025: a monolith split into **10+ services on Kubernetes**, and a Make → CMake move that cut build time **40%**. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports."
+      "what": "GSoC 2025: a monolith split into **10+ services on Kubernetes**, with the build moved from Make to CMake. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports."
     },
     {
       "name": "Apache Fineract", "avatar": "apache", "href": "https://github.com/apache/fineract-backoffice-ui",

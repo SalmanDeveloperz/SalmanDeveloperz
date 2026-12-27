@@ -1,10 +1,5 @@
-<a href="https://salman-ch.netlify.app">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
-    <img alt="Terminal with my open source contributions and current work" src="./assets/terminal-light.svg" width="100%">
-  </picture>
-</a>
+<a href="https://salman-ch.netlify.app/#gh-dark-mode-only"><img alt="Terminal: software engineer, open source contributor and mentor, GSoC 2025 at FOSSology" src="./assets/terminal-dark.svg" width="100%"></a>
+<a href="https://salman-ch.netlify.app/#gh-light-mode-only"><img alt="Terminal: software engineer, open source contributor and mentor, GSoC 2025 at FOSSology" src="./assets/terminal-light.svg" width="100%"></a>
 
 ### I build backends that explain themselves
 
@@ -30,7 +25,7 @@ Software Engineer @ **9D Technologies**. I write Python and FastAPI services, th
 
 Scheduler, database and agents split into 10+ Kubernetes services, built with CMake instead of Make.
 
-<sub>☸️ −40% build time · <a href="https://summerofcode.withgoogle.com/archive/2025/projects/MjOyiOj7">Final report ↗</a></sub>
+<sub>☸️ Kubernetes · CMake · <a href="https://summerofcode.withgoogle.com/archive/2025/projects/MjOyiOj7">Final report ↗</a></sub>
 
 </td>
 <td width="50%" valign="top">
@@ -72,7 +67,7 @@ Bring your PDF or DOCX resume, then edit it as code or as a form. No account, no
 <!--oss:start-->
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Project | Merged | What I did |
 | :-: | :-- | :-: | :-- |
-| <img src="https://github.com/fossology.png?size=64" width="20" height="20" alt=""> | [**FOSSology**](https://github.com/fossology/fossology) | [19](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Afossology%2Ffossology%20repo%3Afossology%2Fgsoc) | GSoC 2025: a monolith split into **10+ services on Kubernetes**, and a Make → CMake move that cut build time **40%**. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports. |
+| <img src="https://github.com/fossology.png?size=64" width="20" height="20" alt=""> | [**FOSSology**](https://github.com/fossology/fossology) | [19](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Afossology%2Ffossology%20repo%3Afossology%2Fgsoc) | GSoC 2025: a monolith split into **10+ services on Kubernetes**, with the build moved from Make to CMake. Fixes in the copyright, nomos and cp2foss agents, plus all 14 weekly reports. |
 | <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> | [**Jenkins**](https://github.com/jenkinsci/docker) | [6](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Ajenkinsci%2Fdocker%20repo%3Ajenkinsci%2Fjenkins%20repo%3Ajenkinsci%2Ftheme-manager-plugin%20repo%3Ajenkins-infra%2Fjenkins.io) | Credited by name in **6 releases** across core, the official Docker image and theme-manager. Env var substitution for Linux and Windows images, closing a 2017 request and shipped in **LTS 2.568.1**. Keyboard navigation and screen reader fixes in core. |
 | <img src="https://github.com/apache.png?size=64" width="20" height="20" alt=""> | [**Apache&nbsp;Fineract**](https://github.com/apache/fineract-backoffice-ui) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3Aapache%2Ffineract-backoffice-ui) | Back-office UI. Dropdowns had no accessible name because `aria-labelledby` never reached the button inside Ionic's shadow root. Select, date and number fields now share one fix, and axe goes from **3 critical violations to 0** on the payoff form. |
 | <img src="https://github.com/OWASP.png?size=64" width="20" height="20" alt=""> | [**OWASP&nbsp;Nest**](https://github.com/OWASP/Nest) | [1](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3ASalmanDeveloperz%20repo%3AOWASP%2FNest) | Contributor since Jan 2026. Reviews across the frontend, backend and infrastructure, accessibility reports, and a security issue disclosed privately. |
