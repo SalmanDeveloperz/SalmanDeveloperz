@@ -89,6 +89,7 @@ I work on accessibility in the back-office UI, the Angular and Ionic front end f
 | :-: | :-- | :-- | :-- | :-- |
 | ✅ | Pull request | Accessible names for select, date and number fields | [fineract-backoffice-ui#975](https://github.com/apache/fineract-backoffice-ui/pull/975) | axe on the payoff form: 3 critical violations before, 0 after |
 | ✅ | Issue | Dropdowns have no accessible name, `aria-labelledby` never reaches the button | [#973](https://github.com/apache/fineract-backoffice-ui/issues/973) | Fixed by [#975](https://github.com/apache/fineract-backoffice-ui/pull/975), mine |
+| ✅ | Issue | Form controls: disabled, touched and date value don't follow ADR 0005 | [#980](https://github.com/apache/fineract-backoffice-ui/issues/980) | Opened 
 | ✅ | Review | Dashboard counts every pending loan, not only the first 50 | [#969](https://github.com/apache/fineract-backoffice-ui/pull/969#issuecomment-8096436702) | Found that one failed request left the card at 0, fixed before merge |
 
 ### <img src="https://github.com/jenkinsci.png?size=64" width="20" height="20" alt=""> Jenkins (releases, PRs, reviews and issues)
